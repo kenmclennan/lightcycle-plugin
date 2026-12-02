@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+[ -n "$LC_WORKER" ] && exit 0
+
 REPO="git+https://github.com/kenmclennan/lightcycle"
 STAMP_DIR="${CLAUDE_PLUGIN_DATA:-$HOME/.lightcycle}"
 STAMP="$STAMP_DIR/.plugin-bootstrap-checked"

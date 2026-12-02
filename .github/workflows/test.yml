@@ -1,0 +1,11 @@
+name: test
+
+on:
+  pull_request:
+
+jobs:
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/bootstrap-worker-test.sh
