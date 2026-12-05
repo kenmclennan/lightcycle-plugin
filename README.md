@@ -35,6 +35,7 @@ The session nudge points you at the right one: `setup` when no projects are regi
   - `author-workflow` - co-design the shape of a workflow (its flow - stages, routes, hooks) before it is built; the authoring craft itself lives in the built-in workflow-authoring bundle's steps.
   - `autopilot` - take over a scoped, bounded run of driving lightcycle unattended: a named scope agreed with the human up front and three exit conditions. Invoke it before an unattended run starts.
   - `review-workflow-bundle` - review a whole workflow bundle on demand against the engine's own audit criteria, reporting findings with file and line; it creates nothing by default.
+  - `specify` - work out one change with you before any code is written: first a spec of the outcomes, then a plan of how to build it, as markdown in the specs repo, one agreed item at a time. Invoke it with `/specify spec <ID or idea>`, `/specify plan <ID>` or `/specify <ID>`. Its `references/spec.md` and `references/plan.md` are the one definition of the spec and plan format.
 
 The plugin owns getting the engine onto the machine and keeping it current; the engine owns everything at runtime.
 
@@ -57,5 +58,8 @@ plugins/lightcycle/
     │   └── references/why.md      # level 3 - loaded on demand
     ├── author-workflow/SKILL.md
     ├── review-workflow-bundle/SKILL.md
+    ├── specify/
+    │   ├── SKILL.md
+    │   └── references/          # spec and plan format, conversation, reviews
     └── autopilot/SKILL.md
 ```
