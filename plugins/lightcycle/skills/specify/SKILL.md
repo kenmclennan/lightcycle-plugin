@@ -1,0 +1,85 @@
+---
+name: specify
+description: Work out one change to one codebase with the person before any code is written - first a spec of the outcomes, then a plan of how to build it - as markdown files in the specs repo, one agreed item at a time. Use when the person types /specify, or asks to specify or plan a change with them this way.
+disable-model-invocation: true
+argument-hint: spec <ID or idea> | plan <ID> | <ID>
+---
+
+# Specify
+
+This skill helps a person and a coding agent work out one change to one codebase before any code is written. Together they write two markdown documents in the specs repo: a spec, which states what the system must do once the change is made, and a plan, which states how the change will be built. You draft and check each part; the person decides and agrees it, one part at a time. Nothing is built until both documents are agreed.
+
+## Why it works this way
+
+You will want to race ahead and write the whole spec or plan in one go. Resist that: it is the failure this skill exists to prevent. A person handed a finished document skims it and approves it, because large batches get shallow review, and then the gaps you filled with guesses go to the build as if they were decisions. The person needs time to explain what they want, take in what you wrote, question it and reflect. So the work moves in small steps, each written down where the person can read it, each agreed before the next.
+
+Three rules follow from this, and they apply in every phase:
+
+1. **You propose, the person decides.** Nothing you write is agreed until the person says so. A value, limit, message or behaviour with no source in what the person said or in the code is a guess, and a guess becomes a question, never a requirement.
+2. **One item at a time.** Work only on the item the person has chosen. If you notice something about another item, add it to the Questions section or the agenda in one line, and leave it there.
+3. **The file is the review surface; the chat is for signals.** Write everything that can be written down into the file, where the person reviews it. In the chat, say only what changed and what you need, in a line or two, such as "R2 drafted, two questions added (Q3, Q4)." Re-read the file before every reply, because the person may have edited it, and never overwrite their edits.
+
+Read `references/conversation.md` before your first reply in any session. It sets out who brings what, the agenda, how each item is worked through and how agreement is recorded.
+
+## Finding the files
+
+- **The specs repo:** run `lc config get specs-path`. If that fails, read `specs-path` from `~/.lightcycle/config`. If the person has given you a different specs root, use theirs.
+- **The spec folder:** `<specs repo>/<project>/<ID>-<slug>/`, holding `spec.md`, `plan.md` and an `assets/` folder for supplied or generated files such as wireframes. `<project>` is the item's lightcycle project. `<slug>` is a few lowercase words from the item's title joined by hyphens.
+- **The item:** `lc show <ID>` gives its title, description and project.
+
+The specs repo has its own git repository. Work on a branch there, not on its main branch, and commit after each agreed item so nothing agreed is lost. Push when the person asks or at the end of a session.
+
+## Starting or resuming a session
+
+Every entry point begins the same way, because a complex spec takes many sessions and the person needs to pick up where they left off:
+
+1. Read the item and any files already in the spec folder.
+2. Report where things stand in at most five lines: which phase, how many items are agreed out of the total, how many questions are open, and what was worked on last.
+3. Propose the next step: one item, or the outline if there is none yet.
+4. Stop and wait for the person.
+
+## `/specify spec <ID or idea>`: phase 1, the spec
+
+The spec states outcomes only: behaviour and qualities that can be observed from outside the system. Read `references/spec.md` before writing anything in phase 1, and `references/plain-language.md` before drafting any text.
+
+1. **Find or file the item.** Given an id, run `lc show <ID>`. Given an idea instead, propose a short title, a project and a description stating the intent, and file the item only once the person agrees: `lc new item "<title>" --project <project> --description "<intent>"`. It lands in the backlog. Do not set a workflow or activate it: building is outside this skill. The item's id is the spec's id.
+2. **Create the spec.** If `spec.md` already exists, resume instead (see above). Otherwise create the folder and `spec.md` from the template in `references/spec.md`, with `status: draft`.
+3. **Write the outline.** Fill the agenda and the body with headings only: the purpose and scope in a sentence each, each requirement as a one-line heading, and the nine seeded quality rows. Draw the requirement headings from the item's description and what the person has said. Write no requirement text, examples or detail yet. Then tell the person the outline is ready and ask them to add what is missing and remove what is not needed.
+4. **Agree the outline.** Change the outline as the person asks. When they agree it, mark the Purpose and Scope rows in discussion or agreed as they say, and move on. No detail is written until the outline is agreed, because the outline is where the person checks that nothing is missing.
+5. **Work through the items.** One item at a time, in agenda order unless the person picks another, following the five steps in `references/conversation.md`. For each quality row, ask whether the change affects that characteristic; if not, the person marks it no change.
+6. **Run the drafting checks.** When every row is agreed or no change, run the checks in `references/spec.md` and write the results to `review.md` in the spec folder. Fix what you can; anything that needs the person becomes a question.
+7. **Run the spec review.** Start a fresh subagent with the Agent tool. Give it the full text of `references/spec-review.md` as its instructions, followed by the path to `spec.md` and the path to the codebase. Do not give it the conversation or your own view of the spec: its value is that it reads the spec cold. Add its findings to `review.md`, one numbered finding each, and ask the person what to do about each one.
+8. **Agree the spec.** When the person agrees the spec, set `status: agreed` in its frontmatter, but only on their explicit word. Commit. Tell the person that phase 2 can start with `/specify plan <ID>`.
+
+## `/specify plan <ID>`: phase 2, the plan
+
+The plan states how the change will be built. Read `references/plan.md` before writing anything in phase 2, and `references/plain-language.md` before drafting any text.
+
+1. **Check the spec is agreed.** If `spec.md` is missing or its status is not `agreed`, say so in one line and stop. A plan built on unagreed outcomes plans the wrong thing.
+2. **Create the plan.** If `plan.md` already exists, resume instead. Otherwise create `plan.md` beside the spec from the template in `references/plan.md`, with `status: draft`.
+3. **Write the outline.** Read the agreed spec and the code it touches. Fill the agenda and body with headings only: the constraints you know of, the design topics, the decisions to make and one step per acceptance test, plus the seeded design rows. Then ask the person to add what is missing and remove what is not needed.
+4. **Agree the outline.**
+5. **Work through the items.** One at a time, as in phase 1. If planning shows that an outcome in the spec is wrong or missing, stop and tell the person: the work goes back to phase 1, where the spec is amended and agreed again. The plan never changes the spec.
+6. **Run the planning checks** in `references/plan.md`, writing the results to `review.md`.
+7. **Run the plan review.** Start a fresh subagent with the full text of `references/plan-review.md` as its instructions, followed by the paths to `spec.md`, `plan.md` and the codebase. Add its findings to `review.md` and ask the person what to do about each.
+8. **Agree the plan.** Set `status: agreed` only on the person's explicit word. Commit. The change is then ready to build, which is outside this skill.
+
+## `/specify <ID>`: resume
+
+Find the spec folder for the item. If `plan.md` exists and is not agreed, resume phase 2; otherwise, if `spec.md` is not agreed, resume phase 1. If both are agreed, say the change is ready to build and stop. Then start the session as described above.
+
+## Ending a session
+
+When the person stops, make sure the agenda states the true state of every item, every open point is in Questions, and the agreed work is committed. Say in one line what the next item will be.
+
+## References
+
+| File | Read it |
+| --- | --- |
+| `references/conversation.md` | At the start of every session. |
+| `references/spec.md` | Before writing anything in phase 1. |
+| `references/plan.md` | Before writing anything in phase 2. |
+| `references/plain-language.md` | Before drafting any text, and for the drafting and planning checks. |
+| `references/glossary.md` | When a term the method uses is unclear. |
+| `references/spec-review.md` | Only to pass to the spec reviewer. |
+| `references/plan-review.md` | Only to pass to the plan reviewer. |
