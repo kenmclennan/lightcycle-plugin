@@ -19,20 +19,37 @@ A second test, from SWEBOK: a functional requirement would still be needed on a 
 
 ## Structure
 
-A spec has an agenda and six sections. A section with nothing in it is either left out or kept with the words "No change", so a small change gets a short spec.
+A spec has a title, front matter naming its authors, and these sections. A section with nothing in it is either left out or kept with the words "No change", so a small change gets a short spec.
 
-1. **Purpose:** what the change is for and the outcome wanted, in a few sentences.
-2. **Scope:** what the change covers and what it leaves out, and the specs it depends on or follows when it is part of a sequence.
-3. **Definitions:** the domain terms the requirements use, each with one meaning. Define a term here only if a reader could take it more than one way, or if the change introduces it.
-4. **Functional requirements:** behaviour the system must show.
-5. **Quality requirements:** levels of quality the system must show, each measurable, each classified by an ISO/IEC 25010 characteristic.
-6. **Questions:** everything not yet answered. Phase 2 cannot start until this is empty.
+The first three sections are the spec's context: they summarise the spec and give the reader an entry point, so that what follows is understandable. "Context" is only the name of that part of the document, not a heading.
 
-## Writing a requirement
+1. **Background:** the background statement. It sets the setting: what the system is, why the change exists and what it delivers, in a few paragraphs.
+2. **Scope:** what the change covers and what it leaves out, as bullet points under "In scope" and "Out of scope", and the specs it depends on or follows when it is part of a sequence. Each in-scope bullet becomes one or more requirements.
+3. **Glossary:** the domain terms the spec uses, each with one meaning. Add a term when a reader could take it more than one way, or when the change introduces it. Once the change is delivered, its terms are merged into the product's glossary.
+4. **Resources:** every file the spec leans on, such as wireframes, prompts or a guide's text, each linked and described in a line. It is the spec's manifest: anything in the spec folder's `assets/` is listed here.
+5. **Functional requirements:** behaviour the system must show, in Gherkin, grouped by functionality.
+6. **Quality requirements:** levels of quality the system must show, each measurable, each classified by an ISO/IEC 25010 characteristic.
+7. **Questions:** everything not yet answered. Questions are a work in progress, there to be removed: the spec cannot be agreed, and phase 2 cannot start, until this section is empty.
 
-Each requirement is one sentence in one of the five EARS patterns, with its rationale, its source and its examples.
+## Writing the functional requirements
 
-### The five EARS patterns
+The functional requirements are written in Gherkin, so that the spec's examples are the acceptance tests with no translation, and each requirement's reason travels into the codebase with its feature file.
+
+- **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as creating a record, its content, its metadata, validation, export and help, never in the order they were discussed. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
+- **Each requirement is a `Rule`.** The rule's name is its one-line heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale.
+- **Each requirement's id and status are tags** on the rule, such as `@R14 @agreed`.
+- **Each example is an `Example`,** or a `Scenario Outline` with an `Examples:` table when the cases differ only in their values.
+
+### Rules about the system, and rules about each channel
+
+A system may be used through more than one channel, such as a CLI and a desktop app. Separate what is true however the system is used from how one channel carries it out:
+
+- **Requirements about the system** name the system as their subject and state the rule, such as "**Morpheus** _shall_ refuse the change, saying the text cannot be empty, and leave the spec as it was." Their examples use steps any channel's driver can carry out, so the same acceptance tests run through each channel.
+- **A group for each channel** says how that channel carries the rules out: exit codes and error output, writing straight away or on save, standard output, input from a file or a pipe. A channel requirement may list the system requirements it applies to, such as every refusal.
+
+A channel that holds state, such as an app with a document open in memory, behaves differently from one that holds none, such as a CLI that reads and writes the file on every command. Keep that difference in the channel's group, not in the rules about the system.
+
+### The EARS sentence
 
 EARS (Easy Approach to Requirements Syntax) keeps requirements in plain English but gives each the same skeleton, so a missing trigger or an untestable response stands out. The general form is: While `<precondition>`, when `<trigger>`, the `<system>` shall `<response>`. Which clauses are present decides the pattern:
 
@@ -47,65 +64,68 @@ EARS (Easy Approach to Requirements Syntax) keeps requirements in plain English 
 Rules for the sentence:
 
 - Use "shall" for the response, and nothing weaker. "Should", "could" and "may" leave it unclear whether the behaviour is required.
+- Write the pattern keywords in capitals inside Gherkin (WHEN, WHILE, IF, THEN, WHERE, SHALL), because a Gherkin description is plain text. A tool that renders the spec may show the system in bold and the keywords in italics instead.
 - Name a part of the system a user or caller can see as the subject, not an internal class.
+- Describe the trigger as what the person or caller does, such as "a person or an agent sets the title", not as a request to the system.
 - Write a value a test can check: "30 days", "HTTP 401", "within 2 seconds". Never "soon", "large", "fast" or "as appropriate".
-- One requirement, one decision. A sentence that joins two responses with "and" often holds two requirements; split it if the responses could change independently.
+- Say only what the system can observe. A system cannot tell who is calling it, so a requirement never depends on the kind of caller: it names what the caller asks for, such as an output format, or what the system records as given.
+- One requirement may hold several closely related decisions, as a short statement of rules beneath the sentence, such as the layout of an export. Split it when the decisions could change independently.
 
 ### Rationale and source
 
-Under the sentence, write:
+The rationale is the why behind the requirement's what. Write it from the reasons the person actually gave: why they made this decision, and the alternatives it rules out. Keep only the reasons that justify the requirement; cut points about future options or other parts of the system. Begin it with "Rationale:" on its own paragraph in the rule's description, so a tool can tell it from the EARS sentence.
 
-- **Rationale:** why the requirement matters, in one or two sentences.
-- **Source:** where it comes from: the person, by name if they gave one, or the code with its file and line, or a document with its path.
+The source says whom to go back to about a requirement. A spec names its authors in its front matter, and a requirement's source is its authors unless it says otherwise. Add a line "Source:" to a rule's description only when the source is someone or something else: a person by name, or a link to a record a reader can open, such as a document, an issue or a pull request comment. Never write "the person", and never a date or a description of a discussion nobody can open.
 
 ### Examples
 
-Every requirement has examples, and every example belongs to exactly one requirement. Examples sit directly under their requirement and are never moved elsewhere, because a requirement and its examples are checked together.
+Every requirement has examples, and every example belongs to exactly one requirement. Examples sit inside their rule and are never moved elsewhere, because a requirement and its examples are checked together.
 
-- Use a **table** when the cases differ only in their values:
+- Each step names an operation the system actually offers through the channel's driver, and the step that checks the result reads the system back through one of them, such as "reading the spec from `late-fees.mspec` shows the title". Never use a word from a channel the requirement does not cover, such as "opening" a file in a CLI.
+- An example that only restates the sentence adds nothing. Examples earn their place on the boundaries.
+- Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
+- A requirement nothing can observe, such as "timestamps cannot be set directly", may have no example. Say so in its rationale, and check it in the plan instead.
 
-  ```markdown
-  | Days overdue | Unpaid amount | Late fee |
-  | ------------ | ------------- | -------- |
-  | 29           | £200.00       | £0.00    |
-  | 30           | £200.00       | £10.00   |
-  | 30           | £1,500.00     | £50.00   |
-  ```
+### Cross-references
 
-- Use **Gherkin scenarios** when the cases differ in what happens in what order:
+A requirement's number is its id: never reuse or renumber one, because the person may already have referred to it. Numbers are given in the order requirements are written, so after grouping they do not run in order. A reference gives the number and the title, such as "(R14 Validate a spec)", because a bare number tells the reader nothing.
 
-  ```gherkin
-  Scenario: A disputed invoice gets no late fee
-    Given an invoice is 45 days overdue
-    And the customer has disputed it
-    When the nightly fee run happens
-    Then the invoice has no late fee
-  ```
+### A complete group
 
-Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
+````markdown
+### Late fees
 
-### A complete requirement
+```gherkin
+Feature: Late fees
+  The invoice service adds a late fee to an invoice left unpaid.
 
-```markdown
-### R2 The late fee is 5% of the unpaid amount, capped at £50
+  @R2 @agreed
+  Rule: The late fee is 5% of the unpaid amount, capped at £50
+    WHEN the invoice service adds a late fee to an invoice, the invoice
+    service SHALL set the fee to 5% of the unpaid amount, up to a maximum of
+    £50.
 
-When the invoice service adds a late fee to an invoice, the invoice service shall set the fee to 5% of the unpaid amount, up to a maximum of £50.
+    Rationale: a percentage keeps the fee in proportion to the debt; the cap
+    keeps large invoices from attracting fees customers see as punitive.
 
-- **Rationale:** a percentage keeps the fee in proportion to the debt; the cap keeps large invoices from attracting fees customers see as punitive.
-- **Source:** the person.
+    Scenario Outline: The fee for an unpaid amount
+      Given an invoice with an unpaid amount of <unpaid amount>
+      When the invoice service adds a late fee to it
+      Then the late fee is <late fee>
 
-| Unpaid amount | Late fee |
-| ------------- | -------- |
-| £200.00       | £10.00   |
-| £1,000.00     | £50.00   |
-| £1,500.00     | £50.00   |
+      Examples:
+        | unpaid amount | late fee |
+        | £200.00       | £10.00   |
+        | £1,000.00     | £50.00   |
+        | £1,500.00     | £50.00   |
 ```
+````
 
 ## Quality requirements
 
-A quality requirement states how well the system must do something, with a measure. It is written like a functional requirement: an EARS sentence with a value a test can check, a rationale, a source and examples where they help.
+A quality requirement states how well the system must do something, with a measure. It is written like a functional requirement: a `Rule` with an EARS sentence giving a value a test can check, a rationale, and examples where they help, in a `Feature: Quality requirements` block. Its tags add the characteristic it belongs to, such as `@R24 @agreed @performance-efficiency`.
 
-Each quality requirement names the ISO/IEC 25010:2023 characteristic it belongs to. The spec's agenda has one seeded row for each of the nine characteristics, so each one is asked about:
+Each quality requirement names the ISO/IEC 25010:2023 characteristic it belongs to. Once the functional requirements are agreed, ask the person about each of the nine characteristics in turn, one at a time:
 
 | Characteristic | Ask |
 | --- | --- |
@@ -119,78 +139,97 @@ Each quality requirement names the ISO/IEC 25010:2023 characteristic it belongs 
 | Flexibility | Does it need to adapt, scale, install or be replaced in a particular way? (Formerly portability.) |
 | Safety | Could it cause harm, and does it need to fail safe? |
 
-For each seeded row, ask the person whether the change affects that characteristic. If it does, write the quality requirement as an R-numbered item under Quality requirements and replace the row with it. If it does not, the person marks the row no change.
+If the change affects a characteristic, write its quality requirements. If it does not, and the person agrees, list the characteristic in a line under Quality requirements beginning "No change:", so the reader sees it was asked.
 
 The characteristic names follow the arc42 quality model's account of ISO/IEC 25010:2023 (<https://quality.arc42.org/standards/iso-25010>).
 
 ## Template
 
-Create `spec.md` from this template. Replace the angle-bracketed parts, and keep the nine quality rows.
+Create `spec.md` from this template, with only the front matter, the title and the Background heading. Add each later section when the conversation reaches it, never ahead of it.
 
 ```markdown
 ---
 item: <ID>
 status: draft
+authors:
+  - <the person's name>
 ---
 
 # <ID> <title>
 
-## Agenda
+## Background
+```
 
-| Item                            | Topic              | State       |
-| ------------------------------- | ------------------ | ----------- |
-| Purpose                         | <one line>         | not started |
-| Scope                           | <one line>         | not started |
-| R1                              | <one-line heading> | not started |
-| Quality: functional suitability | Affected?          | not started |
-| Quality: performance efficiency | Affected?          | not started |
-| Quality: compatibility          | Affected?          | not started |
-| Quality: interaction capability | Affected?          | not started |
-| Quality: reliability            | Affected?          | not started |
-| Quality: security               | Affected?          | not started |
-| Quality: maintainability        | Affected?          | not started |
-| Quality: flexibility            | Affected?          | not started |
-| Quality: safety                 | Affected?          | not started |
-| Questions                       | 0 open             |             |
+The sections, in order, once they exist:
 
-## Purpose
+````markdown
+## Background
 
-<What the change is for and the outcome wanted.>
+<The background statement.>
 
 ## Scope
 
-<What the change covers, what it leaves out, and the specs it depends on or follows.>
+In scope:
 
-## Definitions
+- <what the change covers>
 
-<Each term and its one meaning, or "No change".>
+Out of scope:
+
+- <what it leaves out>
+
+## Glossary
+
+- **<term>:** <its one meaning>.
+
+## Resources
+
+- [<name>](assets/<file>): <what it is and which requirement uses it>.
 
 ## Functional requirements
 
-### R1 <one-line heading>
+Each requirement's source is the spec's authors unless the requirement names another.
 
-<The EARS sentence, rationale, source and examples, once the item is worked on.>
+### <group>
+
+```gherkin
+Feature: <group>
+  <what the group covers>
+
+  @R1 @in-discussion
+  Rule: <one-line heading>
+    <EARS sentence>
+
+    Rationale: <the reasons>
+
+    Example: <name>
+      Given ...
+      When ...
+      Then ...
+```
 
 ## Quality requirements
 
-<Quality requirements as R-numbered items, or "No change".>
+<A `Feature: Quality requirements` block, and a "No change:" line for the characteristics not affected.>
 
 ## Questions
 
-<Each open question with its number and the item it belongs to.>
-```
-
-Add a Definitions row to the agenda when the first term is needed.
+- Q1 (<item>): <the question>
+````
 
 ## The drafting checks
 
-Run these when every agenda row is agreed or no change, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when every requirement is agreed and every quality characteristic is answered, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
-1. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, states one decision, meets a need the person stated, and uses the person's vocabulary.
-2. **Each requirement is complete.** It has a rationale, a source and examples.
-3. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question.
-4. **The change is visible today.** At least one example fails on the system as it is today. Name it, and the code that shows it would fail.
-5. **Claims about the system are true.** Every statement about how the system works today has evidence you have checked, as a file and line.
-6. **Nothing belongs in the plan.** No requirement names a technology, an internal design or a part of the code.
-7. **Plain language.** The spec passes the checklist in `plain-language.md`.
-8. **No open questions.** The Questions section is empty.
+1. **The Gherkin parses.** Run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
+2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
+3. **Each requirement is complete.** It has a rationale, a status tag and examples, or says in its rationale why it has none.
+4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group.
+5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question.
+6. **Each step is an operation the channel offers.** No step uses a word from another channel.
+7. **The change is visible today.** At least one example fails on the system as it is today. Name it, and the code that shows it would fail.
+8. **Claims about the system are true.** Every statement about how the system works today has evidence you have checked, as a file and line.
+9. **Nothing belongs in the plan.** No requirement names a technology, an internal design or a part of the code.
+10. **Cross-references resolve.** Each gives a number and title that match a requirement.
+11. **Every resource is listed and linked,** and every link in Resources opens.
+12. **Plain language.** The spec passes the checklist in `plain-language.md`.
+13. **No open questions.** The Questions section is empty.

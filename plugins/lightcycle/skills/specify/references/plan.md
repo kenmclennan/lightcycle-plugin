@@ -10,7 +10,7 @@ The plan never changes the spec. If planning shows that an outcome in the spec i
 
 ## Structure
 
-A plan has an agenda and seven sections. A section with nothing in it is either left out or kept with the words "No change".
+A plan has seven sections, written in this order as the conversation reaches each, never as headings ahead of it. A section with nothing in it is either left out or kept with the words "No change".
 
 1. **Spec:** a link to the agreed spec.
 2. **Constraints:** technologies that must or must not be used, and design decisions the person imposes, such as an architectural boundary. Each is numbered C1, C2 and becomes a requirement on the build.
@@ -71,7 +71,7 @@ Every step names the requirement it comes from. A step with no requirement is wo
 
 ## The design qualities
 
-The plan's agenda has one seeded row for each design level and each design quality, so none is forgotten. For each, say whether the change affects it, and if it does, cover it in the Design section or as a decision.
+Ask the person about each design level and each design quality in turn, so none is forgotten. If the change affects it, cover it in the Design section or as a decision. If it does not, and the person agrees, list it in a line at the end of the Design section beginning "No change:".
 
 - **Design levels:** architectural; external-facing; internal.
 - **Design qualities:** concurrency; control and event handling; data persistence; distribution of components; errors and fault tolerance; integration and interoperability; assurance, security and safety; variability.
@@ -80,7 +80,7 @@ These come from the design qualities in SWEBOK v4, chapter 3.
 
 ## Template
 
-Create `plan.md` from this template. Replace the angle-bracketed parts, and keep the seeded rows.
+Create `plan.md` from this template. Replace the angle-bracketed parts. Each section's heading is added when the conversation reaches it.
 
 ```markdown
 ---
@@ -89,26 +89,6 @@ status: draft
 ---
 
 # <ID> <title>: plan
-
-## Agenda
-
-| Item                                      | Topic              | State       |
-| ----------------------------------------- | ------------------ | ----------- |
-| C1                                        | <one-line heading> | not started |
-| D1                                        | <one-line heading> | not started |
-| S1                                        | <one-line heading> | not started |
-| Level: architectural                      | Affected?          | not started |
-| Level: external-facing                    | Affected?          | not started |
-| Level: internal                           | Affected?          | not started |
-| Quality: concurrency                      | Affected?          | not started |
-| Quality: control and event handling       | Affected?          | not started |
-| Quality: data persistence                 | Affected?          | not started |
-| Quality: distribution of components       | Affected?          | not started |
-| Quality: errors and fault tolerance       | Affected?          | not started |
-| Quality: integration and interoperability | Affected?          | not started |
-| Quality: assurance, security and safety   | Affected?          | not started |
-| Quality: variability                      | Affected?          | not started |
-| Questions                                 | 0 open             |             |
 
 ## Spec
 
@@ -129,12 +109,12 @@ status: draft
 
 ## The planning checks
 
-Run these when every agenda row is agreed or no change, before the plan review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when every item is agreed and every design level and quality answered, before the plan review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
 1. **Coverage both ways.** Every requirement in the spec has at least one acceptance test and step; every step traces to a requirement.
 2. **Every constraint has a check,** such as an architecture rule or a fitness function, named in Verification.
 3. **Every decision that is not trivial** has its assumptions, alternatives, trade-offs and rejected options.
-4. **The design qualities are answered.** Every seeded row is agreed or no change.
+4. **The design levels and qualities are answered.** Each is covered in the design or listed as no change.
 5. **The first step fails today.** Name the code that shows S1's test would fail on the system as it is.
 6. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
 7. **It fits one pull request.** If the steps show the change is too big for one pull request, tell the person: it should be split into a sequence of specs.

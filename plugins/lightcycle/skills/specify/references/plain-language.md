@@ -36,8 +36,8 @@ The rules are grouped by the four principles of the ISO 24495-1 plain language s
 
 ### State each rule in one place only
 
-- Fails: the 30-day limit appears in the Purpose, in R2 and in the Definitions.
-- Passes: R2 states the 30-day limit, and other parts refer to R2.
+- Fails: the 30-day limit appears in the Background, in R2 and in the Glossary.
+- Passes: R2 states the 30-day limit, and other parts refer to it as "(R2 The late fee is added after 30 days)".
 
 ### Use bold only for the labels the document's structure defines
 
@@ -69,6 +69,18 @@ The rules are grouped by the four principles of the ISO 24495-1 plain language s
 - Fails: "shortly after the due date", "large invoices".
 - Passes: "30 days after the due date", "invoices over £1,000".
 - Source: CAN-ASC-3.1, 13.2.1.
+
+### Use a verb that says what happens
+
+- Fails: "The CLI shows the spec", "the service handles the invoice".
+- Passes: "The CLI writes the spec as markdown to standard output", "the service adds a late fee to the invoice".
+- Source: CAN-ASC-3.1, 13.2.1. Verbs such as show, handle, process and manage leave the outcome open.
+
+### Name a part by what it is, not only by its heading
+
+- Fails: "Set the spec's background", which reads like changing a theme's image.
+- Passes: "Set the spec's background statement", with the term in the Glossary.
+- Source: digital.gov, "Avoid jargon".
 
 ### Leave out intensifiers and generic claims
 
