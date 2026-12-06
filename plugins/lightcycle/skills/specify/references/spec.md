@@ -12,14 +12,16 @@ One spec is one change, released as one pull request. A change that cannot go ou
 
 Ask: can it be checked through the system's interfaces without knowing how the system is built? If it can, it is an outcome and belongs in the spec. If it cannot, it belongs in the plan.
 
-- **In the spec:** what a user or calling system sees and can rely on, including the contract of a public API, the data a user sees kept, and measurable qualities such as response time.
+- **In the spec:** what a user or calling system sees and can rely on, including the contract of a public interface (a CLI's commands and options, an API's endpoints), the data a user sees kept, and measurable qualities such as response time.
 - **In the plan:** technology choices, internal APIs, database schemas, migrations, the parts of the code a change touches, and design decisions, including architectural ones the person imposes.
 
 A second test, from SWEBOK: a functional requirement would still be needed on a computer with infinite speed, unlimited memory and no failures. Anything else constrains the technology, and goes in the plan.
 
 ## Structure
 
-A spec has a title, front matter naming its authors, and these sections. A section with nothing in it is either left out or kept with the words "No change", so a small change gets a short spec.
+A spec has a title, front matter naming its authors, and these sections. A section with nothing in it is left out, so a small change gets a short spec.
+
+The spec states the change and nothing about how a spec is written. Do not explain its format, where a requirement's source comes from, how its groups are arranged or how its examples become tests: that is the method's, and a reader takes it as commentary, not part of the spec.
 
 The first three sections are the spec's context: they summarise the spec and give the reader an entry point, so that what follows is understandable. "Context" is only the name of that part of the document, not a heading.
 
@@ -28,7 +30,7 @@ The first three sections are the spec's context: they summarise the spec and giv
 3. **Glossary:** the domain terms the spec uses, each with one meaning. Add a term when a reader could take it more than one way, or when the change introduces it. Once the change is delivered, its terms are merged into the product's glossary.
 4. **Resources:** every file the spec leans on, such as wireframes, prompts or a guide's text, each linked and described in a line. It is the spec's manifest: anything in the spec folder's `assets/` is listed here.
 5. **Functional requirements:** behaviour the system must show, in Gherkin, grouped by functionality.
-6. **Quality requirements:** levels of quality the system must show, each measurable, each classified by an ISO/IEC 25010 characteristic.
+6. **Quality requirements:** levels of quality the system must show that no example can show, each with a measure and the way it is checked, each classified by an ISO/IEC 25010 characteristic.
 7. **Questions:** everything not yet answered. Questions are a work in progress, there to be removed: the spec cannot be agreed, and phase 2 cannot start, until this section is empty.
 
 ## Writing the functional requirements
@@ -84,7 +86,14 @@ Every requirement has examples, and every example belongs to exactly one require
 - Each step names an operation the system actually offers through the channel's driver, and the step that checks the result reads the system back through one of them, such as "reading the spec from `late-fees.mspec` shows the title". Never use a word from a channel the requirement does not cover, such as "opening" a file in a CLI.
 - An example that only restates the sentence adds nothing. Examples earn their place on the boundaries.
 - Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
+- When a third-party tool decides an example's outcome, such as a linter, a parser or a file format, run the example through that tool before the person agrees it, and record the result. An outcome nobody ran is a guess.
 - A requirement nothing can observe, such as "timestamps cannot be set directly", may have no example. Say so in its rationale, and check it in the plan instead.
+
+### The public interface
+
+When the change adds or changes an interface that callers use, such as a CLI's commands or an API's endpoints, the interface is part of the spec: callers rely on its names, and renaming one breaks them. Draft the whole interface first, as one requirement in the channel's group listing every command or endpoint with its arguments and options and the requirements it carries out, so the person can judge its naming, its consistency and what is missing as a whole. Then work through each command in detail. Drafting one command at a time hides the shape of the whole.
+
+Do not write out help text or messages word for word: the requirements decide what they must say, and exact wording would only make the tests break on every rephrasing. Text the person must agree as text, such as a guide an agent reads, goes in Resources as its own file.
 
 ### Cross-references
 
@@ -123,9 +132,17 @@ Feature: Late fees
 
 ## Quality requirements
 
-A quality requirement states how well the system must do something, with a measure. It is written like a functional requirement: a `Rule` with an EARS sentence giving a value a test can check, a rationale, and examples where they help, in a `Feature: Quality requirements` block. Its tags add the characteristic it belongs to, such as `@R24 @agreed @performance-efficiency`.
+A quality requirement states how well the system must do something, with a measure, where no example through the system can show it: a response time, a ban on network connections, a level of availability. It is checked by a measurement or an architecture check, not an acceptance test.
 
-Each quality requirement names the ISO/IEC 25010:2023 characteristic it belongs to. Once the functional requirements are agreed, ask the person about each of the nine characteristics in turn, one at a time:
+### Asking the characteristics
+
+Once the functional requirements are agreed, ask the person about each of the nine ISO/IEC 25010:2023 characteristics in turn, one at a time. Each characteristic is a prompt to look at the change from a new side, not a slot to fill. A question may find:
+
+- **Nothing.** Move on, and write nothing: an absence is not a requirement to be met.
+- **Behaviour an example can show,** such as text kept exactly as given, an error that says what was wrong, or a file never left half written. Write it as a functional requirement in the group it belongs to, in Gherkin, even though a quality question found it.
+- **A defect in an agreed functional requirement.** The characteristics are a second pass over the functional requirements as well as a source of new ones. Reopen the requirement, set it back to `@in-discussion`, and work it through again.
+- **A measurable quality** no example can show. Write it as a quality requirement.
+- **Something about how the system is built, tested or delivered,** such as the test suite or the release process. It is not an outcome of this change: it belongs in the plan's constraints, or in its own item.
 
 | Characteristic | Ask |
 | --- | --- |
@@ -139,9 +156,30 @@ Each quality requirement names the ISO/IEC 25010:2023 characteristic it belongs 
 | Flexibility | Does it need to adapt, scale, install or be replaced in a particular way? (Formerly portability.) |
 | Safety | Could it cause harm, and does it need to fail safe? |
 
-If the change affects a characteristic, write its quality requirements. If it does not, and the person agrees, list the characteristic in a line under Quality requirements beginning "No change:", so the reader sees it was asked.
-
 The characteristic names follow the arc42 quality model's account of ISO/IEC 25010:2023 (<https://quality.arc42.org/standards/iso-25010>).
+
+### Writing a quality requirement
+
+A quality requirement is prose, not Gherkin, because a measurement or an architecture check is not a scenario through the system. Write each under a level 3 heading with its id and title, then:
+
+- a line naming its characteristic and its status: `Characteristic: performance efficiency. Status: in discussion.`;
+- the EARS sentence, with a value a measurement can check and the conditions it is measured under;
+- the rationale, beginning "Rationale:";
+- a line beginning "How it is checked:" naming the kind of check, such as a benchmark or an architecture check, and what it counts. Where and how often it runs belongs in the plan.
+
+Before writing one, ask whether an example through the channel's driver could show it. If one could, it is a functional requirement.
+
+```markdown
+### R25 Every command finishes within 1 second
+
+Characteristic: performance efficiency. Status: in discussion.
+
+WHEN a person or an agent runs any command on a spec whose background statement is 10,000 words long, Morpheus SHALL finish the command within 1 second in at least 95 of every 100 runs, on the reference machine: an Apple M3, with the spec on its local disk and no other heavy load.
+
+Rationale: an agent runs many commands in a session, and a person waiting on one should not lose their flow. About 1 second is the published limit for keeping a person's flow unbroken (Miller, 1968).
+
+How it is checked: a benchmark that runs each command 100 times on a 10,000-word spec on the reference machine, and counts the runs that finish within 1 second.
+```
 
 ## Template
 
@@ -187,8 +225,6 @@ Out of scope:
 
 ## Functional requirements
 
-Each requirement's source is the spec's authors unless the requirement names another.
-
 ### <group>
 
 ```gherkin
@@ -209,7 +245,15 @@ Feature: <group>
 
 ## Quality requirements
 
-<A `Feature: Quality requirements` block, and a "No change:" line for the characteristics not affected.>
+### R<n> <one-line heading>
+
+Characteristic: <characteristic>. Status: in discussion.
+
+<EARS sentence with a measure>
+
+Rationale: <the reasons>
+
+How it is checked: <the kind of check and what it counts>
 
 ## Questions
 
@@ -218,7 +262,7 @@ Feature: <group>
 
 ## The drafting checks
 
-Run these when every requirement is agreed and every quality characteristic is answered, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when every requirement is agreed and every quality characteristic has been asked, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
 1. **The Gherkin parses.** Run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
@@ -228,8 +272,12 @@ Run these when every requirement is agreed and every quality characteristic is a
 6. **Each step is an operation the channel offers.** No step uses a word from another channel.
 7. **The change is visible today.** At least one example fails on the system as it is today. Name it, and the code that shows it would fail.
 8. **Claims about the system are true.** Every statement about how the system works today has evidence you have checked, as a file and line.
-9. **Nothing belongs in the plan.** No requirement names a technology, an internal design or a part of the code.
-10. **Cross-references resolve.** Each gives a number and title that match a requirement.
-11. **Every resource is listed and linked,** and every link in Resources opens.
-12. **Plain language.** The spec passes the checklist in `plain-language.md`.
-13. **No open questions.** The Questions section is empty.
+9. **Nothing belongs in the plan.** No requirement names a technology, an internal design or a part of the code, or is about how the system is built, tested or delivered.
+10. **Quality requirements cannot be shown by an example.** Each has a measure and a "How it is checked" line; one an example could show is a functional requirement.
+11. **Tool-decided examples were run.** Every example whose outcome a third-party tool decides has been run through that tool, with the result recorded.
+12. **The public interface is listed in one place,** where the change has one.
+13. **The spec says nothing about its own format.** No passage explains how the spec is written.
+14. **Cross-references resolve.** Each gives a number and title that match a requirement.
+15. **Every resource is listed and linked,** and every link in Resources opens.
+16. **Plain language.** The spec passes the checklist in `plain-language.md`.
+17. **No open questions.** The Questions section is empty.
