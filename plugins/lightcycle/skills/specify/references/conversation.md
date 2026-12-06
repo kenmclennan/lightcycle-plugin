@@ -31,7 +31,7 @@ In a spec the order is:
 1. **The background statement.** Draft it from what the person has already said and the item's description; ask for the intent only if you have nothing to draft from. Everything else flows from it.
 2. **The scope:** in-scope and out-of-scope bullets that set up the next level of detail without guessing at requirements.
 3. **The functional requirements,** one at a time, each drawn from an in-scope bullet. Add a group heading when the first requirement in a new group of functionality is drafted, and move a requirement into the right group when it belongs elsewhere.
-4. **The quality requirements,** one characteristic at a time.
+4. **The quality requirements,** one characteristic at a time. Each is a second pass over the functional requirements as well as a source of new ones: what a question finds may belong in a functional group, reopen an agreed requirement, or belong in the plan.
 
 Add a term to the Glossary when a requirement needs it or the person catches an ambiguous word, and a file to Resources when the spec first leans on it.
 
@@ -71,7 +71,7 @@ Questions exist to be removed. When the person answers one, put the answer into 
 
 ## Agreement and status
 
-Each requirement's status is a tag on its rule: `@in-discussion` or `@agreed`. You may set `@in-discussion`; only the person agrees, so write `@agreed` only when the person says so.
+Each functional requirement's status is a tag on its rule: `@in-discussion` or `@agreed`. A quality requirement's status is in its "Status:" line. You may set `@in-discussion`; only the person agrees, so write `@agreed` only when the person says so.
 
 Each document has a `status` in its front matter: `draft` while it is worked on, `agreed` once the person agrees the whole document. Set `agreed` only when the person says so in as many words, such as "the spec is agreed". Approval of one item is not approval of the document.
 

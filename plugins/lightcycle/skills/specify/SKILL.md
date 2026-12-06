@@ -48,8 +48,8 @@ The spec states outcomes only: behaviour and qualities that can be observed from
 4. **Agree the scope.** Draft the in-scope and out-of-scope bullets from the agreed background statement, and work them through.
 5. **Work through the functional requirements.** One at a time, each drawn from the scope, following the steps in `references/conversation.md`, grouped by functionality as they are written. Add Glossary terms and Resources as they are needed.
 6. **Reflect on the format.** Once the functional requirements are agreed, review with the person how the spec reads as a whole, and fix what they want changed.
-7. **Ask about each quality characteristic,** one at a time, and write a quality requirement for each one the change affects.
-8. **Run the drafting checks.** When every requirement is agreed and every characteristic answered, run the checks in `references/spec.md` and write the results to `review.md` in the spec folder. Fix what you can; anything that needs the person becomes a question.
+7. **Ask about each quality characteristic,** one at a time, as a prompt, not a slot to fill. What a question finds may be behaviour for a functional group, a defect in an agreed requirement, a measurable quality, or something about how the system is built or delivered, which belongs in the plan or its own item. Write only what it finds; an unaffected characteristic gets no line.
+8. **Run the drafting checks.** When every requirement is agreed and every characteristic asked, run the checks in `references/spec.md` and write the results to `review.md` in the spec folder. Fix what you can; anything that needs the person becomes a question.
 9. **Run the spec review.** Start a fresh subagent with the Agent tool. Give it the full text of `references/spec-review.md` as its instructions, followed by the path to `spec.md` and the path to the codebase. Do not give it the conversation or your own view of the spec: its value is that it reads the spec cold. Add its findings to `review.md`, one numbered finding each, and ask the person what to do about each one.
 10. **Agree the spec.** When the person agrees the spec, set `status: agreed` in its frontmatter, but only on their explicit word. Commit. Tell the person that phase 2 can start with `/specify plan <ID>`.
 
@@ -71,7 +71,7 @@ Find the spec folder for the item. If `plan.md` exists and is not agreed, resume
 
 ## Ending a session
 
-When the person stops, make sure every requirement's tag states its true status, every open point is in Questions, and the agreed work is committed. Say in one line what the next item will be.
+When the person stops, make sure every requirement's status is true, every open point is in Questions, and the agreed work is committed. Say in one line what the next item will be.
 
 ## References
 
