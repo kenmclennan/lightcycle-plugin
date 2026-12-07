@@ -175,7 +175,7 @@ Once the functional requirements are agreed, ask the person about each of the ni
 - **Behaviour an example can show,** such as text kept exactly as given, an error that says what was wrong, or a file never left half written. Write it as a functional requirement in the group it belongs to, in Gherkin, even though a quality question found it.
 - **A defect in an agreed functional requirement.** The characteristics are a second pass over the functional requirements as well as a source of new ones. Reopen the requirement, set it back to `@in-discussion`, and work it through again.
 - **A measurable quality** no example can show. Write it as a quality requirement.
-- **Something about how the system is built, tested or delivered,** such as the test suite or the release process. It is not an outcome of this change: it belongs in the plan's constraints, or in its own item.
+- **Something about how the system is built, tested or delivered,** such as the test suite or the release process. It is not an outcome of this change: it belongs in the plan, or in its own item.
 
 | Characteristic | Ask |
 | --- | --- |

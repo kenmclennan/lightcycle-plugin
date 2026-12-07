@@ -12,25 +12,26 @@ You do not receive the conversation in which they were written. If the plan seem
 
 ## What a plan should be
 
-A plan records only what the change alters in the system's design: constraints (C), the design at each level it reaches, decisions (D) with their reasons, how each requirement and constraint is verified, and the build as steps (S), one per acceptance test, each tracing to a requirement. It must not change the spec's outcomes.
+A plan records only what the change alters in the system's design, and only what needs the person's judgement: an approach, the technology, the architecture, the guardrails, testing, decisions (D) that are hard to reverse with their alternatives, and steps (S) that are phases of development, each naming the requirements it delivers. It does not restate the spec, and must not change its outcomes.
 
 ## What you check
 
 Work through these in order, and note every problem you find.
 
 1. **Against the spec.**
-   - Every requirement has at least one acceptance test and step; every step traces to a requirement.
+   - Every requirement is delivered by a step, and every step names the requirements it delivers.
    - The plan assumes nothing the spec does not say. Where it does, that is a finding.
    - The plan does not change, add or drop an outcome.
 2. **The plan's claims about the code are true.** For every file, module, interface, schema and behaviour the plan describes, find it in the code. Note any that are wrong, missing or different.
 3. **Nothing is missed.** Search the code for what the change affects that the plan does not mention: other callers of an API, function or table the change alters; tests that already pin the behaviour being changed; configuration and data the change depends on.
-4. **It fits the codebase.** The plan follows the codebase's existing patterns and architecture rules, or explains in a decision why it does not.
-5. **Migrations work.** Any migration works against the current schema and the data it will meet.
-6. **The steps work in order.** The first step's test fails on the system as it is today, and each step can be built and passed before the next.
-7. **Size.** The change fits in one pull request. If it does not, say so.
-8. **Plain language.** Answer these questions:
+4. **It fits the codebase.** The plan follows the codebase's existing patterns and architecture rules, or says where and why it does not.
+5. **Nothing is padding.** A line that restates the spec, or that the build would do anyway, or a recorded decision that is neither hard to reverse nor significant, is a finding.
+6. **Migrations work.** Any migration works against the current schema and the data it will meet.
+7. **The steps work in order.** The first step's first test fails on the system as it is today, and each step can be built and passed before the next.
+8. **Size.** The change fits in one pull request. If it does not, say so.
+9. **Plain language.** Answer these questions:
    - What is the change, and how will it be built?
-   - In your own words, what does each design item and step ask for?
+   - In your own words, what does each part of the design and each step ask for?
    - Which terms did you have to guess the meaning of?
    - Which sentences did you have to read more than once?
 
