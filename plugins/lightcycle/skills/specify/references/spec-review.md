@@ -23,8 +23,9 @@ Work through these in order. For each, note every problem you find.
 4. **Do the examples pin the behaviour down?** For each requirement, think of a plausible wrong way to build it, such as an off-by-one boundary or a missing case. If no example would fail it, that is a finding.
 5. **Does anything belong in the plan?** A requirement that names a technology, an internal design or a part of the code is a finding.
 6. **Is each quality requirement really one?** A quality requirement an example through the system could show, or one about how the system is built, tested or delivered, is a finding.
-7. **Does each requirement depend only on what the system can observe?** A requirement that needs the system to know who is calling it, or an example step the channel's driver could not carry out, is a finding.
-8. **Plain language.** Answer these questions:
+7. **Is every name needed?** A tool, product or system named as an example or an origin, rather than as something the system must work with, or a real person named other than as an author, a source or the subject of a requirement, is a finding.
+8. **Does each requirement depend only on what the system can observe?** A requirement that needs the system to know who is calling it, or an example step the channel's driver could not carry out, is a finding.
+9. **Plain language.** Answer these questions:
    - What is the change, why is it being made, and what is the person asked to agree?
    - Which terms did you have to guess the meaning of?
    - Which sentences did you have to read more than once?
