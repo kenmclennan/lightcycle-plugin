@@ -305,7 +305,8 @@ Run these when every requirement is agreed and every quality characteristic has 
 12. **The public interface is listed in one place,** where the change has one.
 13. **The spec says nothing about its own format.** No passage explains how the spec is written.
 14. **Other tools and people are named only where the change depends on them.** Each tool, product or system named is one the system must work with; each real person is an author, a source or the subject of a requirement; examples use made-up names.
-15. **Cross-references resolve.** Each gives a number and title that match a requirement.
-16. **Every resource is listed and linked,** and every link in Resources opens.
-17. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
-18. **No open questions.** The Questions section is empty.
+15. **The spec agrees with itself.** For each input, list every way it enters the system, such as each command or option that takes it, and check that every rule on that input covers all of them. For each case decided for one operation, such as a missing folder, check the operations beside it decide it too, the same way. Quote each message in one set of words wherever it appears. Check each example's output against every other requirement it touches, such as an export against the requirement on how it is read back.
+16. **Cross-references resolve.** Each gives a number and title that match a requirement.
+17. **Every resource is listed and linked,** and every link in Resources opens.
+18. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
+19. **No open questions.** The Questions section is empty.
