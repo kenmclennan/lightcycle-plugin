@@ -19,7 +19,7 @@ The plan never changes the spec. If planning shows that an outcome in the spec i
 - **Never restate the spec.** Its outcomes, its external interface and its examples are already agreed, and its examples are the acceptance tests. Point to a requirement by its id where the design depends on it.
 - **Leave out what the build would do anyway.** For each line, ask whether removing it would change what gets built. If it would not, remove it.
 - **The sections are prompts, not slots.** Leave out a section with nothing to say; never fill one to match the template.
-- **Start from the codebase as it is.** Follow its conventions and existing design. Where the plan departs from one, say so and why. In a new repository, start from the person's conventions in their other projects and any template the project starts from.
+- **Start from the codebase as it is.** Follow its conventions and existing design. Where the plan departs from one, say so and why. In a new repository, start from the person's conventions in their other projects and any template the project starts from, and write them as this codebase's own: the plan never names the project they came from, since a reader of this plan cannot see it.
 - **Bullets over paragraphs,** wherever they carry the same information.
 
 ## Structure
@@ -29,10 +29,10 @@ A plan has these sections, written in this order as the conversation reaches eac
 1. **Approach:** a lead-in for the reader. Its first sentence says what the plan is for and links the spec it builds, naming the change in a few words; then a few lines on the overall shape of what is built.
 2. **Technology:** the stack, and the libraries and packages the build pulls in, with versions where they matter. A first plan for a codebase sets it out; a later plan lists only what it adds or changes.
 3. **Architecture,** each part only where the change reaches it:
-   - **Domain model:** the central types, each named for what it is, what each owns, its rules and operations, and the ports it needs, named in the domain's terms. Its terms go into the product's glossary.
+   - **Domain model:** the central types, each named for what it is, what each owns, its rules and operations, and the repository interfaces it needs, the only ports the domain holds. Its terms go into the product's glossary.
    - **Code structure:** the parts of the code, which may depend on which, and the one place each behaviour the spec reaches through several entry points is built.
    - **Data model:** what is stored, in what form, and how it is read and written.
-   - **Internal interfaces:** the ports and the core's own API. The external interface is in the spec.
+   - **Internal interfaces:** the ports other than repositories, which belong to the application layer, and the core's own API. The external interface is in the spec.
    - **Qualities:** how the design handles each quality the change reaches: security, concurrency, fault handling, scalability and efficiency, and where relevant control and events, distribution, integration and variability. One line each; leave out the ones the change does not reach.
 4. **Guardrails:** the checks that hold the architecture in place, such as dependency rules, each with what it enforces and how it runs.
 5. **Testing:** how the acceptance tests reach the system, what is tested below them, and how CI runs.
