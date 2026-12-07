@@ -26,7 +26,7 @@ The plan never changes the spec. If planning shows that an outcome in the spec i
 
 A plan has these sections, written in this order as the conversation reaches each, never as headings ahead of it.
 
-1. **Approach:** a short lead-in for the reader: what is being built and its overall shape, in a few lines.
+1. **Approach:** a lead-in for the reader. Its first sentence says what the plan is for and links the spec it builds, naming the change in a few words; then a few lines on the overall shape of what is built.
 2. **Technology:** the stack, and the libraries and packages the build pulls in, with versions where they matter. A first plan for a codebase sets it out; a later plan lists only what it adds or changes.
 3. **Architecture,** each part only where the change reaches it:
    - **Domain model:** the central types, each named for what it is, what each owns, its rules and operations, and the ports it needs, named in the domain's terms. Its terms go into the product's glossary.
@@ -43,6 +43,30 @@ A plan has these sections, written in this order as the conversation reaches eac
 Write a diagram only where a picture says something a list cannot, in Mermaid inside the markdown so a diff shows what changed.
 
 Before writing about the existing code, read it. Every claim about it carries its file and line, and you check it before you write it.
+
+## The Architecture section
+
+1. **Follow the codebase's own structure.** Organise the section the way the codebase is organised: by layer, by subdomain, or by subdomain then layer. Within each, group by the codebase's own kinds of building block: the tactical types of domain-driven design (aggregates, entities, value objects, domain services, repositories) where it uses them, otherwise whatever it has, such as modules, handlers or models.
+2. **List only what the change touches.** Mark each entry new, changed or removed. For a changed one, say what changes, not what it already is. A rename is an entry of its own.
+3. **Name, then intent.** Each entry is the name, then what is wanted from it, with the requirement that drives it where there is one.
+4. **A new codebase is the special case.** Everything is new and the structure itself is being set, so the section describes it in full, and every entry is new without saying so.
+
+A change that adds comments to a spec, in a codebase built by layer with domain-driven design:
+
+```markdown
+**Domain**
+
+- Aggregates: `Spec` (changed): holds its comments, and refuses a reply to a comment that does not exist (R4).
+- Entities: `Comment` (new): its text, its author and its replies.
+
+**Application**
+
+- `AddComment` (new), `ReplyToComment` (new).
+
+**Infrastructure**
+
+- `MspecFile` (changed): reads and writes comments, in schema version 2.
+```
 
 ## Decisions
 
@@ -83,6 +107,8 @@ status: draft
 # <ID> <title>: plan
 
 ## Approach
+
+This plan says how the change in the [<ID> spec](spec.md) will be built: <the change in a few words>.
 ```
 
 ## The planning checks
