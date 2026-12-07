@@ -307,7 +307,7 @@ Run these when every requirement is agreed and every quality characteristic has 
 8. **Claims and figures are true and sourced.** Every statement about how the system works today has evidence you have checked, as a file and line. Every figure has a source a reader can check, and is stated no more firmly than that source supports.
 9. **Nothing belongs in the plan.** No requirement names a technology, an internal design or a part of the code, or is about how the system is built, tested or delivered.
 10. **Quality requirements cannot be shown by an example.** Each has a measure and a "How it is checked" line; one an example could show is a functional requirement.
-11. **Tool-decided examples were run.** Every example whose outcome a third-party tool decides has been run through that tool, with the result recorded.
+11. **Tool-decided examples were run.** Every example whose outcome a third-party tool decides has been run through that tool, with the result recorded. Where readers of the output may use different versions or implementations of a standard, such as YAML 1.1 and 1.2 parsers, run it through each one likely to be used, or name the version the spec requires.
 12. **The public interface is listed in one place,** where the change has one.
 13. **The spec says nothing about its own format.** No passage explains how the spec is written.
 14. **Other tools and people are named only where the change depends on them.** Each tool, product or system named is one the system must work with; each real person is an author, a source or the subject of a requirement; examples use made-up names.
