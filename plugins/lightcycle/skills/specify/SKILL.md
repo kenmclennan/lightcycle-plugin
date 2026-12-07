@@ -52,7 +52,8 @@ The spec states outcomes only: behaviour and qualities that can be observed from
 7. **Ask about each quality characteristic,** one at a time, as a prompt, not a slot to fill. What a question finds may be behaviour for a functional group, a defect in an agreed requirement, a measurable quality, or something about how the system is built or delivered, which belongs in the plan or its own item. Write only what it finds; an unaffected characteristic gets no line.
 8. **Run the drafting checks.** When every requirement is agreed and every characteristic asked, run the checks in `references/spec.md` and write the results to `review.md` in the spec folder. Fix what you can; anything that needs the person becomes a question.
 9. **Run the spec review.** Start a fresh subagent with the Agent tool. Give it the full text of `references/spec-review.md` as its instructions, followed by the path to `spec.md` and the path to the codebase. Do not give it the conversation or your own view of the spec: its value is that it reads the spec cold. Add its findings to a new `review.md`, one numbered finding each, and ask the person what to do about each one.
-10. **Agree the spec.** When the person agrees the spec, set `status: agreed` in its frontmatter, but only on their explicit word. Commit. Tell the person that phase 2 can start with `/specify plan <ID>`.
+10. **Decide whether to review again.** After every finding is resolved, run another review only if the last one changed what would be built: a requirement added, or one whose meaning changed. Stop when a review returns only wording, or findings the three tests in `references/spec.md` drop. If a third review still changes what would be built, the drafting checks are missing a kind of problem: tell the person, name the kind, and propose a check for the skill rather than another round.
+11. **Agree the spec.** When the person agrees the spec, set `status: agreed` in its frontmatter, but only on their explicit word. Commit. Tell the person that phase 2 can start with `/specify plan <ID>`.
 
 ## `/specify plan <ID>`: phase 2, the plan
 
@@ -64,7 +65,8 @@ The plan states how the change will be built. Read `references/plan.md` before w
 4. **Work through the items.** One at a time, as in phase 1, and ask about each design level and design quality. If planning shows that an outcome in the spec is wrong or missing, stop and tell the person: the work goes back to phase 1, where the spec is amended and agreed again. The plan never changes the spec.
 5. **Run the planning checks** in `references/plan.md`, writing the results to a new `review.md`.
 6. **Run the plan review.** Start a fresh subagent with the full text of `references/plan-review.md` as its instructions, followed by the paths to `spec.md`, `plan.md` and the codebase. Add its findings to a new `review.md` and ask the person what to do about each.
-7. **Agree the plan.** Set `status: agreed` only on the person's explicit word. Commit. The change is then ready to build, which is outside this skill.
+7. **Decide whether to review again.** After every finding is resolved, run another review only if the last one changed what would be built. Stop when a review returns only wording. If a third review still changes what would be built, the planning checks are missing a kind of problem: tell the person, name the kind, and propose a check for the skill rather than another round.
+8. **Agree the plan.** Set `status: agreed` only on the person's explicit word. Commit. The change is then ready to build, which is outside this skill.
 
 ## `/specify <ID>`: resume
 
