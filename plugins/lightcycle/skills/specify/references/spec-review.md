@@ -17,7 +17,7 @@ A spec states the outcomes of one change: behaviour and qualities that can be se
 
 Work through these in order. For each, note every problem you find.
 
-1. **Could you build it without guessing?** Read the whole spec as if you had to build the change tomorrow. Wherever you would have to decide something the spec does not decide, such as a value, a boundary, an error case or what happens to existing data, that is a finding.
+1. **Could you build it without guessing?** Read the whole spec as if you had to build the change tomorrow. Wherever you would have to decide something the spec does not decide, such as a value, a boundary, an error case or what happens to existing data, that is a finding. Report a case only when a caller relies on its result, two reasonable builds would decide it differently, or it would lose data the person did not ask to lose. Do not report misuse the caller asks for, or one failure common to any system, such as a full disk, for each cause: a general rule covers those.
 2. **Explain each requirement back.** For each requirement, write in one or two sentences, in your own words, what it asks for. Do this before reading its examples, then check your explanation against the examples. Wherever they disagree, or you could explain it two ways, the requirement is unclear.
 3. **Are the claims about today's system true?** For every statement about how the system works now, find it in the code. Note any that are wrong or that you cannot find.
 4. **Do the examples pin the behaviour down?** For each requirement, think of a plausible wrong way to build it, such as an off-by-one boundary or a missing case. If no example would fail it, that is a finding.
