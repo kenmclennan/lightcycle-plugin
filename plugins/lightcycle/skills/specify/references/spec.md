@@ -27,6 +27,19 @@ A spec can always say more: every input can fail in another way, and every misus
 
 A case that passes none is over-specifying, and is left out. Misuse the caller asked for, such as exporting over the spec's own file, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
 
+## Naming other tools and people
+
+Name another tool, product or system only where the change depends on it: the system must work with it, as a file format, a linter whose rules decide what is accepted, or a service it calls. Then the name is part of the requirement, and removing it would change what is built.
+
+Where a requirement takes a lesson from another tool, even one the person built, write the lesson, not the tool. A name used as an example or an origin does harm in four ways:
+
+- **The spec stops standing alone.** A reader who does not know the tool cannot tell what the reference asks of them, and the builder and the reviewer read the spec without the conversation that made the reference meaningful.
+- **It invites copying.** The builder may reproduce how the other tool works, which is design, when the spec should state only the outcome.
+- **It goes stale.** The other tool changes, and the reference quietly becomes a false claim that someone must keep checking.
+- **It is provenance, not requirement.** Where an idea came from belongs in the commit message or a process log.
+
+Name real people only as the spec's authors, as the source of a requirement or a cited work, or where a requirement is about them. Use made-up names in examples, such as `Alex Example <alex@example.com>`, and a made-up product or agent rather than a real one: a real name can be taken for real data, carries authority it has not earned in the spec, and puts a person's details in a document that may travel further than they expect.
+
 ## Structure
 
 A spec has a title, front matter naming its authors, and these sections. A section with nothing in it is left out, so a small change gets a short spec.
@@ -291,7 +304,8 @@ Run these when every requirement is agreed and every quality characteristic has 
 11. **Tool-decided examples were run.** Every example whose outcome a third-party tool decides has been run through that tool, with the result recorded.
 12. **The public interface is listed in one place,** where the change has one.
 13. **The spec says nothing about its own format.** No passage explains how the spec is written.
-14. **Cross-references resolve.** Each gives a number and title that match a requirement.
-15. **Every resource is listed and linked,** and every link in Resources opens.
-16. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
-17. **No open questions.** The Questions section is empty.
+14. **Other tools and people are named only where the change depends on them.** Each tool, product or system named is one the system must work with; each real person is an author, a source or the subject of a requirement; examples use made-up names.
+15. **Cross-references resolve.** Each gives a number and title that match a requirement.
+16. **Every resource is listed and linked,** and every link in Resources opens.
+17. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
+18. **No open questions.** The Questions section is empty.
