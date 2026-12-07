@@ -39,6 +39,13 @@ The rules are grouped by the four principles of the ISO 24495-1 plain language s
 - Fails: the 30-day limit appears in the Background, in R2 and in the Glossary.
 - Passes: R2 states the 30-day limit, and other parts refer to it as "(R2 The late fee is added after 30 days)".
 
+### Say what a requirement is about before its id
+
+A bare id such as "R15" makes the reader stop and look it up. In a plan, say what the requirement is about in plain words and put its id after it in brackets, for tracing. In a spec, a cross-reference gives the id and the requirement's title.
+
+- Fails: "markdownlint 0.42.2, the version R15 names."
+- Passes: "markdownlint 0.42.2, the version the spec requires for linting a background statement (R15)."
+
 ### Use bold only for the labels the document's structure defines
 
 - Fails: "The fee is **always** added."
@@ -57,6 +64,13 @@ The rules are grouped by the four principles of the ISO 24495-1 plain language s
 - Fails: R1 says "late fee" and R3 says "penalty".
 - Passes: every requirement says "late fee".
 - Source: digital.gov, "Short and simple".
+
+### Give a word with two meanings its context in the glossary
+
+A word can mean one thing in the spec's format or the product's domain and another in the design, such as "rule", which is a requirement in the spec's Gherkin and something else in a domain model. Avoid the collision where another word will do. Where it cannot be avoided, give each meaning its own glossary entry, named with its context, and use the context wherever the meaning is not clear from the sentence.
+
+- Fails: the plan says "the rules for a spec are kept apart from the command line", where the spec's requirements are written as Gherkin rules.
+- Passes: the glossary has "Rule (spec format): a requirement, written as a Gherkin Rule" and "Validation rule (domain): a check the core library applies to a spec", and the plan says "validation rule".
 
 ### Spell out an abbreviation the first time, unless every reader knows it
 
