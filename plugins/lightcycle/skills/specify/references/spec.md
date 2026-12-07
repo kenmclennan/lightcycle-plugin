@@ -27,6 +27,12 @@ A spec can always say more: every input can fail in another way, and every misus
 
 A case that passes none is over-specifying, and is left out. Misuse the caller asked for, such as exporting over the spec's own file, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
 
+For each input the change takes, go through the cases below while drafting, and decide each one that passes a test. These are the cases a cold reviewer raises every time, so deciding them early saves a review round. They are prompts, not requirements: a case that passes no test is left out.
+
+- **Text:** empty; only whitespace; whitespace at either end; a line feed, a carriage return on its own, and a carriage return and line feed together; characters the output format treats as markup; text that a reader of the output would read back differently.
+- **Files and paths:** no file; a file in a folder that does not exist; a file that cannot be read or written; a file that is not the format; a file in the format with a part missing, of the wrong type or with an unknown value; parts the system does not know.
+- **Command lines:** `--help` and the tool run with nothing after it; options before and after positional arguments; an option given twice; an unknown option; a command refused for more than one reason at once.
+
 ## Naming other tools and people
 
 Name another tool, product or system only where the change depends on it: the system must work with it, as a file format, a linter whose rules decide what is accepted, or a service it calls. Then the name is part of the requirement, and removing it would change what is built.
