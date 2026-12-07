@@ -54,6 +54,7 @@ Every statement in a draft comes from one of three places:
 
 - **From the person:** what they said. No mark is needed.
 - **From the code:** mark it with its evidence, such as "(code: `src/billing/invoice.py:42`)". Read the code before you write the claim.
+- **A figure,** such as a measurement, a limit's basis or a size: give a source the reader can check, such as a published study, a test anyone can rerun, or the person. Say how it was found, no more firmly than it was: a quick run of your own is not a benchmark, and a machine you happened to use is not a reference machine. An agent reading a figure stated as a measurement will treat it as the result of a rigorous process. A figure with no such source is a guess.
 - **A guess:** do not write it as part of the item. Write it as a question instead, such as "Q3 (R2): Should the fee be rounded to the nearest penny?" A guess written as a requirement looks like a decision, and the build will treat it as one.
 
 ### Questions
