@@ -93,6 +93,10 @@ Every requirement has examples, and every example belongs to exactly one require
 
 When the change adds or changes an interface that callers use, such as a CLI's commands or an API's endpoints, the interface is part of the spec: callers rely on its names, and renaming one breaks them. Draft the whole interface first, as one requirement in the channel's group listing every command or endpoint with its arguments and options and the requirements it carries out, so the person can judge its naming, its consistency and what is missing as a whole. Then work through each command in detail. Drafting one command at a time hides the shape of the whole.
 
+The interface includes what callers read back as well as what they send. A machine-readable output, such as a command's JSON report, is part of the contract: list its fields with the interface, because agents and scripts parse them.
+
+For each command, decide with the person what happens to input it should not accept: an option it does not know, options that conflict, such as two sources for one value, and, for an input with a fixed set of values, a value outside the set and a value in another case. These are easy to leave to the build, which decides them silently.
+
 Do not write out help text or messages word for word: the requirements decide what they must say, and exact wording would only make the tests break on every rephrasing. Text the person must agree as text, such as a guide an agent reads, goes in Resources as its own file.
 
 ### Cross-references
@@ -279,5 +283,5 @@ Run these when every requirement is agreed and every quality characteristic has 
 13. **The spec says nothing about its own format.** No passage explains how the spec is written.
 14. **Cross-references resolve.** Each gives a number and title that match a requirement.
 15. **Every resource is listed and linked,** and every link in Resources opens.
-16. **Plain language.** The spec passes the checklist in `plain-language.md`.
+16. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
 17. **No open questions.** The Questions section is empty.
