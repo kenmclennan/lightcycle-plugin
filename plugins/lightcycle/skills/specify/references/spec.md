@@ -285,7 +285,7 @@ Run these when every requirement is agreed and every quality characteristic has 
 5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question.
 6. **Each step is an operation the channel offers.** No step uses a word from another channel.
 7. **The change is visible today.** At least one example fails on the system as it is today. Name it, and the code that shows it would fail.
-8. **Claims about the system are true.** Every statement about how the system works today has evidence you have checked, as a file and line.
+8. **Claims and figures are true and sourced.** Every statement about how the system works today has evidence you have checked, as a file and line. Every figure has a source a reader can check, and is stated no more firmly than that source supports.
 9. **Nothing belongs in the plan.** No requirement names a technology, an internal design or a part of the code, or is about how the system is built, tested or delivered.
 10. **Quality requirements cannot be shown by an example.** Each has a measure and a "How it is checked" line; one an example could show is a functional requirement.
 11. **Tool-decided examples were run.** Every example whose outcome a third-party tool decides has been run through that tool, with the result recorded.
