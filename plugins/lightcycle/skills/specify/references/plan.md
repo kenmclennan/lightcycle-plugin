@@ -118,5 +118,6 @@ Run these when every item is agreed and every design level and quality answered,
 5. **The first step fails today.** Name the code that shows S1's test would fail on the system as it is.
 6. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
 7. **It fits one pull request.** If the steps show the change is too big for one pull request, tell the person: it should be split into a sequence of specs.
-8. **Plain language.** The plan passes the checklist in `plain-language.md`.
-9. **No open questions.** The Questions section is empty.
+8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two commands that refuse the same empty value, a check at entry and again at validation, or one rule carried out by several channels, the design names the one place it is built and the entry points that call it, and Verification names a check that keeps it that way, such as an architecture test. Two implementations of one rule drift apart.
+9. **Plain language.** The plan passes the checklist in `plain-language.md`.
+10. **No open questions.** The Questions section is empty.
