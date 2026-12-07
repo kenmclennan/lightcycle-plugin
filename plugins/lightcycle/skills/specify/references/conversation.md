@@ -41,7 +41,7 @@ Once the functional requirements are agreed, stop and reflect with the person on
 
 An item is a section such as the background statement or the scope, a requirement, or a quality characteristic. For each, follow these steps. Do not combine them or skip ahead.
 
-1. **You write your understanding into the item, as a draft,** from what the person has said. Put each question you have in the Questions section, numbered, naming the item. For a requirement, tag it `@in-discussion`. Then tell the person in one line what you wrote and which questions you added.
+1. **You write your understanding into the item, as a draft,** from what the person has said. Check a requirement against the well-formed check in `spec.md` before you show it, rather than leaving that to the drafting checks: a requirement agreed with several decisions in it has to be split and agreed again. Put each question you have in the Questions section, numbered, naming the item. For a requirement, tag it `@in-discussion`. Then tell the person in one line what you wrote and which questions you added.
 2. **The person reviews the item in the file.** They comment in the chat, naming the item, or edit the file.
 3. **You answer by editing the file.** Re-read the file first. Change only this item, and the questions that belong to it. After every edit, check the file holds the change before you report it, because an edit can fail silently, for example when a formatter has changed the text since you last read it. Say in one line what changed.
 4. **The person agrees the item.** For a requirement, change its tag to `@agreed`. Commit, with the agreement in the commit message. Propose the next item in one line.
