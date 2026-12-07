@@ -26,6 +26,7 @@ Read `references/conversation.md` before your first reply in any session. It set
 - **The specs repo:** run `lc config get specs-path`. If that fails, read `specs-path` from `~/.lightcycle/config`. If the person has given you a different specs root, use theirs.
 - **The spec folder:** `<specs repo>/<project>/<ID>-<slug>/`, holding `spec.md`, `plan.md` and an `assets/` folder for supplied or generated files such as wireframes. `<project>` is the item's lightcycle project. `<slug>` is a few lowercase words from the item's title joined by hyphens.
 - **The item:** `lc show <ID>` gives its title, description and project.
+- **The review file:** `review.md` in the spec folder is a working file for the findings of a round of checks or a review. Each finding is resolved in the spec or the plan, by a fix or by the person's answer. When none is left open, delete the file and commit: the spec or plan now carries every answer, and git keeps the record. Delete it before the next review starts, because a fresh reviewer that finds earlier findings beside the spec reads them instead of reading the spec cold. The next round starts a new `review.md`.
 
 The specs repo has its own git repository. Work on a branch there, not on its main branch, and commit after each agreed item so nothing agreed is lost. Push when the person asks or at the end of a session.
 
@@ -50,7 +51,7 @@ The spec states outcomes only: behaviour and qualities that can be observed from
 6. **Reflect on the format.** Once the functional requirements are agreed, review with the person how the spec reads as a whole, and fix what they want changed.
 7. **Ask about each quality characteristic,** one at a time, as a prompt, not a slot to fill. What a question finds may be behaviour for a functional group, a defect in an agreed requirement, a measurable quality, or something about how the system is built or delivered, which belongs in the plan or its own item. Write only what it finds; an unaffected characteristic gets no line.
 8. **Run the drafting checks.** When every requirement is agreed and every characteristic asked, run the checks in `references/spec.md` and write the results to `review.md` in the spec folder. Fix what you can; anything that needs the person becomes a question.
-9. **Run the spec review.** Start a fresh subagent with the Agent tool. Give it the full text of `references/spec-review.md` as its instructions, followed by the path to `spec.md` and the path to the codebase. Do not give it the conversation or your own view of the spec: its value is that it reads the spec cold. Add its findings to `review.md`, one numbered finding each, and ask the person what to do about each one.
+9. **Run the spec review.** Start a fresh subagent with the Agent tool. Give it the full text of `references/spec-review.md` as its instructions, followed by the path to `spec.md` and the path to the codebase. Do not give it the conversation or your own view of the spec: its value is that it reads the spec cold. Add its findings to a new `review.md`, one numbered finding each, and ask the person what to do about each one.
 10. **Agree the spec.** When the person agrees the spec, set `status: agreed` in its frontmatter, but only on their explicit word. Commit. Tell the person that phase 2 can start with `/specify plan <ID>`.
 
 ## `/specify plan <ID>`: phase 2, the plan
@@ -61,8 +62,8 @@ The plan states how the change will be built. Read `references/plan.md` before w
 2. **Create the plan.** If `plan.md` already exists, resume instead. Otherwise create `plan.md` beside the spec from the template in `references/plan.md`, with `status: draft`.
 3. **Start from the constraints.** Read the agreed spec and the code it touches. Draft the constraints first, including design decisions the person made while scoping the spec, then the design, decisions, verification and steps as the conversation reaches each.
 4. **Work through the items.** One at a time, as in phase 1, and ask about each design level and design quality. If planning shows that an outcome in the spec is wrong or missing, stop and tell the person: the work goes back to phase 1, where the spec is amended and agreed again. The plan never changes the spec.
-5. **Run the planning checks** in `references/plan.md`, writing the results to `review.md`.
-6. **Run the plan review.** Start a fresh subagent with the full text of `references/plan-review.md` as its instructions, followed by the paths to `spec.md`, `plan.md` and the codebase. Add its findings to `review.md` and ask the person what to do about each.
+5. **Run the planning checks** in `references/plan.md`, writing the results to a new `review.md`.
+6. **Run the plan review.** Start a fresh subagent with the full text of `references/plan-review.md` as its instructions, followed by the paths to `spec.md`, `plan.md` and the codebase. Add its findings to a new `review.md` and ask the person what to do about each.
 7. **Agree the plan.** Set `status: agreed` only on the person's explicit word. Commit. The change is then ready to build, which is outside this skill.
 
 ## `/specify <ID>`: resume
