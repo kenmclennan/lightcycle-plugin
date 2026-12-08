@@ -60,7 +60,7 @@ The first three sections are the spec's context: they summarise the spec and giv
 4. **Resources:** every file the spec leans on, such as wireframes, prompts or a guide's text, each linked and described in a line. It is the spec's manifest: anything in the spec folder's `assets/` is listed here.
 5. **Functional requirements:** behaviour the system must show, in Gherkin, grouped by functionality.
 6. **Quality requirements:** levels of quality the system must show that no example can show, each with a measure and the way it is checked, each classified by an ISO/IEC 25010 characteristic.
-7. **Questions:** everything not yet answered. Questions are a work in progress, there to be removed: the spec cannot be agreed, and phase 2 cannot start, until this section is empty.
+7. **Questions:** every question put off to be answered later. Questions are a work in progress, there to be removed: the spec cannot be agreed, and phase 2 cannot start, until this section is empty.
 
 ## Writing the functional requirements
 
