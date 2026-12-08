@@ -23,7 +23,7 @@ A spec can always say more: every input can fail in another way, and every misus
 
 1. **A caller relies on the result,** such as a field, an exit code or a message an agent or script reads.
 2. **The build would otherwise decide it silently,** and two reasonable builds, or two channels, would decide it differently.
-3. **It would lose data the person did not ask to lose,** such as a half-written file or a change overwritten by another.
+3. **It would lose data the person did not ask to lose,** such as a half-written file or a change overwritten by another. A case about data an earlier version wrote passes this test only when that version is in use.
 
 A case that passes none is over-specifying, and is left out. Misuse the caller asked for, such as exporting over the spec's own file, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
 
