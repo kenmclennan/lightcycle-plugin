@@ -41,7 +41,7 @@ A plan has these sections, written in this order as the conversation reaches eac
    - **Fault injection:** each adapter that does I/O, such as a read-only file or a failed write.
 6. **Decisions:** only decisions that are hard to reverse and have significant implications, each with the alternatives considered. Smaller choices are stated in the section they belong to, or left to the build.
 7. **Steps:** the phases of development, in order.
-8. **Questions:** everything not yet answered, raised as the conversation reaches it, never seeded up front. The build cannot start until this is empty.
+8. **Questions:** every question put off to be answered later, never seeded up front. The build cannot start until this is empty.
 
 Write a diagram only where a picture says something a list cannot, in Mermaid inside the markdown so a diff shows what changed.
 

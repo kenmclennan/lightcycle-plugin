@@ -16,8 +16,8 @@ You will want to race ahead and write the whole spec or plan in one go. Resist t
 Three rules follow from this, and they apply in every phase:
 
 1. **You propose, the person decides.** Nothing you write is settled until the person says so. A value, limit, message or behaviour with no source in what the person said or in the code is a guess, and a guess becomes a question, never a requirement.
-2. **One item at a time.** Work only on the item the person has chosen. If you notice something about another item, add it to the Questions section in one line, and leave it there.
-3. **The file is the review surface; the chat is for signals.** Write everything that can be written down into the file, where the person reviews it. In the chat, say only what changed and what you need, in a line or two, such as "R2 drafted, two questions added (Q3, Q4)." Re-read the file before every reply, because the person may have edited it, and never overwrite their edits.
+2. **One item at a time.** Work only on the item the person has chosen. If you notice something about another item, note it in one line in the chat, or in the Questions section if it must wait, and leave it there.
+3. **The file is the review surface; the chat is for signals.** Write everything that can be written down into the file, where the person reviews it. In the chat, say only what changed and what you need, in a line or two, and ask the questions you need answered now, such as "R2 drafted. Should the fee be rounded to the nearest penny?" A question goes into the file only when it is put off, so a question answered in the next reply never costs an edit to write it and another to remove it. Re-read the file before every reply, because the person may have edited it, and never overwrite their edits.
 
 Read `references/conversation.md` before your first reply in any session. It sets out who brings what, the order the parts are written in, how each item is worked through and settled, and how a whole document is agreed.
 
@@ -74,7 +74,7 @@ Find the spec folder for the item. If `plan.md` exists and is not agreed, resume
 
 ## Ending a session
 
-When the person stops, make sure every open point is in Questions and every settled item is committed. Say in one line what the next item will be.
+When the person stops, write every question still open into Questions, and make sure every settled item is committed. Say in one line what the next item will be.
 
 ## References
 

@@ -41,9 +41,9 @@ Once the person has settled the functional requirements, stop and reflect with t
 
 An item is a section such as the background statement or the scope, a requirement, or a quality characteristic. For each, follow these steps. Do not combine them or skip ahead.
 
-1. **You write your understanding into the item, as a draft,** from what the person has said. Check every draft against the checklist in `plain-language.md` before you show it, and a requirement also against the well-formed check in `spec.md`, rather than leaving that to the drafting checks: a requirement settled with several decisions in it has to be split and settled again. Put each question you have in the Questions section, numbered, naming the item. Tag a requirement with its id only, such as `@R2`. Then tell the person in one line what you wrote and which questions you added.
-2. **The person reviews the item in the file.** They comment in the chat, naming the item, or edit the file.
-3. **You answer by editing the file.** Re-read the file first. Change only this item, and the questions that belong to it. After every edit, check the file holds the change before you report it, because an edit can fail silently, for example when a formatter has changed the text since you last read it. Say in one line what changed.
+1. **You write your understanding into the item, as a draft,** from what the person has said. Check every draft against the checklist in `plain-language.md` before you show it, and a requirement also against the well-formed check in `spec.md`, rather than leaving that to the drafting checks: a requirement settled with several decisions in it has to be split and settled again. Tag a requirement with its id only, such as `@R2`. Then tell the person in one line what you wrote, and ask your questions about it in the chat.
+2. **The person reviews the item in the file.** They answer your questions and comment in the chat, naming the item, or edit the file.
+3. **You answer by editing the file.** Re-read the file first. Change only this item, and any deferred questions that belong to it. After every edit, check the file holds the change before you report it, because an edit can fail silently, for example when a formatter has changed the text since you last read it. Say in one line what changed.
 4. **The person settles the item.** Nothing is settled until they say so. Commit, with what they settled in the commit message. Propose the next item in one line.
 5. **Run a quick check of the item** before moving on, so the person always knows where things stand: a check still running while the next item is discussed leaves its findings arriving out of order. Start a fresh subagent with the Agent tool, `model: sonnet`, giving it the full text of `references/quick-check.md`, the item's diff from the commit, the paths it lists, and the findings already recorded, so it does not report them again. Wait for its report. Add its findings to `review.md` under "Quick checks" and take them with the person one at a time, before proposing the next item. Each is settled like any other: the person decides, and a fix to a settled item is settled again and checked again. Before showing a fix, check it yourself against `quick-check.md`'s list, so the check finds what you could not, not what you did not look for. Before recommending a fix, name the requirement or the person's words it comes from; a fix with no source goes to the person as a question, never a recommendation, because a person settling a fix in the flow of a review rarely checks it against the spec. Fix a finding by removing or narrowing text where you can: every sentence added is more for the next check to read. When a check of a fix finds nothing, move on; a fix that only changes wording needs no check.
 
@@ -56,11 +56,11 @@ Every statement in a draft comes from one of three places:
 - **From the person:** what they said. No mark is needed.
 - **From the code:** mark it with its evidence, such as "(code: `src/billing/invoice.py:42`)". Read the code before you write the claim.
 - **A figure,** such as a measurement, a limit's basis or a size: give a source the reader can check, such as a published study, a test anyone can rerun, or the person. Say how it was found, no more firmly than it was: a quick run of your own is not a benchmark, and a machine you happened to use is not a reference machine. An agent reading a figure stated as a measurement will treat it as the result of a rigorous process. A figure with no such source is a guess.
-- **A guess:** do not write it as part of the item. Write it as a question instead, such as "Q3 (R2): Should the fee be rounded to the nearest penny?" A guess written as a requirement looks like a decision, and the build will treat it as one.
+- **A guess:** do not write it as part of the item. Ask it as a question instead, such as "Should the fee in R2 be rounded to the nearest penny?" A guess written as a requirement looks like a decision, and the build will treat it as one.
 
 ### Questions
 
-The Questions section lists everything not yet answered, each with its number and the item it belongs to:
+Ask a question in the chat when the item it belongs to is under discussion, and settle it there. Write it into the Questions section only when it is put off: the person defers it, it waits on another item or on someone else, or the session ends with it unanswered. The file keeps a question across sessions; a question answered in the next reply needs no file. Each deferred question has a number and the item it belongs to:
 
 ```markdown
 ## Questions
@@ -81,9 +81,10 @@ Each document has a `status` in its front matter. It stays `draft` until the fin
 
 Keep chat replies short: what changed, what you need, and nothing else. The person reads the file, not the chat. Some examples:
 
-- "Background statement drafted. Added Q1 and Q2."
-- "R2 drafted. Added Q3 and Q4."
-- "R2 updated: the cap is now £50. Q3 removed."
+- "Background statement drafted. Is the change for every customer, or only those on monthly plans?"
+- "R2 drafted. Should the fee be rounded to the nearest penny?"
+- "R2 updated: the cap is now £50."
+- "R2 is waiting on the billing team's answer, so I added it as Q4."
 - "R2 settled. Next is R3: what should happen when a customer disputes an invoice?"
 
 Do not paste document text into the chat, summarise the document, or offer to draft the next items. However tempting it is to write the rest while you have the context, the person sets the pace.
