@@ -11,17 +11,17 @@ You are checking one item of a spec or a plan that the person has just agreed. Y
 
 ## What you check
 
-Check only what the diff changed, and how it sits with the rest of the document:
+Check only what the diff changed, and how it sits with the rest of the document. Report only three kinds of finding:
 
-1. **It agrees with the rest.** It contradicts no other item, decides each case the same way as the items beside it, and uses each term as the glossary and the other items do.
-2. **It leaves nothing open.** For a requirement: the usual edge cases for its kind of input, as `spec.md`'s drafting checks list them, are decided or rightly left out. For a plan: every requirement it touches can still be completed by its step.
-3. **It assumes nothing unsourced.** A plan item assumes nothing the spec does not say; a value, limit or message in a spec item has a source in the document.
-4. **Its claims are true.** Every claim about the code or a tool names something that exists and behaves as stated. Check each one you can; say which you could not.
-5. **It reads plainly.** It passes the checklist in `plain-language.md`.
+1. **A contradiction:** the item contradicts the spec, another item, or itself, or uses a term differently from the glossary and the other items.
+2. **A guess left to the build:** a choice the build would have to make without a source, which no example in the spec pins down, such as the shape of a request between two layers or the order of two steps that changes an outcome.
+3. **Behaviour with no source:** the item adds a behaviour, value or message that neither the spec nor the person gave.
+
+Leave out what the spec's examples already pin down, such as an exact message or a case an example covers: the acceptance tests will catch it, and writing it into the plan restates the spec. Leave out wording, unless it makes the item read two ways. Every claim about the code or a tool must name something that exists and behave as stated; check each one you can, and say which you could not.
 
 ## What you report
 
-Report at most five findings, the most serious first, each one that would change what gets built or what the person decides. Leave out matters of taste. Do not edit anything.
+Report at most five findings, the most serious first. For each, suggest the fix that removes or narrows text before one that adds it. Do not edit anything.
 
 ```markdown
 ## Quick check: <the item>
