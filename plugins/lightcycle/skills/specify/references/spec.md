@@ -56,7 +56,7 @@ The first three sections are the spec's context: they summarise the spec and giv
 
 1. **Background:** the background statement. It sets the setting: what the system is, why the change exists and what it delivers, in a few paragraphs.
 2. **Scope:** what the change covers and what it leaves out, as bullet points under "In scope" and "Out of scope", and the specs it depends on or follows when it is part of a sequence. Each in-scope bullet becomes one or more requirements.
-3. **Glossary:** the domain terms the spec uses, each with one meaning. Add a term when a reader could take it more than one way, or when the change introduces it. Once the change is delivered, its terms are merged into the product's glossary.
+3. **Glossary:** the domain terms the spec uses, each with one meaning, as a table with a column for the term and one for its meaning. Add a term when a reader could take it more than one way, or when the change introduces it. Once the change is delivered, its terms are merged into the product's glossary.
 4. **Resources:** every file the spec leans on, such as wireframes, prompts or a guide's text, each linked and described in a line. It is the spec's manifest: anything in the spec folder's `assets/` is listed here.
 5. **Functional requirements:** behaviour the system must show, in Gherkin, grouped by functionality.
 6. **Quality requirements:** levels of quality the system must show that no example can show, each with a measure and the way it is checked, each classified by an ISO/IEC 25010 characteristic.
@@ -250,7 +250,9 @@ Out of scope:
 
 ## Glossary
 
-- **<term>:** <its one meaning>.
+| Term   | Meaning            |
+| ------ | ------------------ |
+| <term> | <its one meaning>. |
 
 ## Resources
 
