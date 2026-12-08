@@ -87,3 +87,4 @@ When the person stops, make sure every requirement's status is true, every open 
 | `references/glossary.md` | When a term the method uses is unclear. |
 | `references/spec-review.md` | Only to pass to the spec reviewer. |
 | `references/plan-review.md` | Only to pass to the plan reviewer. |
+| `references/quick-check.md` | Only to pass to the quick checker, after each item is agreed. |

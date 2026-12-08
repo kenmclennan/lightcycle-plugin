@@ -45,6 +45,9 @@ An item is a section such as the background statement or the scope, a requiremen
 2. **The person reviews the item in the file.** They comment in the chat, naming the item, or edit the file.
 3. **You answer by editing the file.** Re-read the file first. Change only this item, and the questions that belong to it. After every edit, check the file holds the change before you report it, because an edit can fail silently, for example when a formatter has changed the text since you last read it. Say in one line what changed.
 4. **The person agrees the item.** For a requirement, change its tag to `@agreed`. Commit, with the agreement in the commit message. Propose the next item in one line.
+5. **Start a quick check of the item,** in the background, so the conversation moves on without waiting. Start a fresh subagent with the Agent tool, `model: sonnet`, giving it the full text of `references/quick-check.md`, the item's diff from the commit, and the paths it lists. Add its findings to `review.md` under "Quick checks", and raise them in one line once the person has finished the item in hand, never in the middle of a decision. Each finding is settled like any other: the person decides, and a fix to an agreed item is agreed again.
+
+A finding the full review makes that a quick check could have caught is a class of error the quick check misses: tell the person, and propose adding it to `quick-check.md`.
 
 A change to an agreed requirement's wording, even one that keeps what it decides, sets it back to `@in-discussion` until the person agrees it again.
 
