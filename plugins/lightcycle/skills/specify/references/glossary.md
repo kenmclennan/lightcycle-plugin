@@ -17,7 +17,7 @@ The terms the method uses. Each keeps the meaning of the standard it comes from.
 | Constraint | A technology that must or must not be used, or a design decision imposed on the build. Constraints go in the plan's technology or architecture, not the spec. | SWEBOK v4, sections 1.1.6 and 1.1.10 |
 | Plan | The document that states how the change in an agreed spec will be built, holding only what needs the person's judgement: its approach, technology, architecture, guardrails, testing, decisions and steps. | This method |
 | Feature | A group of related requirements, written as one Gherkin `Feature`. | Gherkin |
-| Rule | One requirement, written as a Gherkin `Rule` whose description holds the EARS sentence and the rationale, with its id and status as tags. | Gherkin; Example Mapping |
+| Rule | One requirement, written as a Gherkin `Rule` whose description holds the EARS sentence and the rationale, with its id as a tag. | Gherkin; Example Mapping |
 | Background statement | The opening text of a spec, under its Background heading: what the system is, why the change exists and what it delivers. With the scope and the glossary, it is the spec's context. | This method |
 | Channel | One way a system is used, such as a CLI or a desktop app. Rules about the system hold through every channel; a channel's own requirements say how it carries them out. | This method |
 | Resources | The section of a spec listing, with links, every file it leans on. It is the spec's manifest. | This method |

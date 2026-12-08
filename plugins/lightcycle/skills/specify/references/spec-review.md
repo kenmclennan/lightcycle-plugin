@@ -11,11 +11,13 @@ You do not receive the conversation in which the spec was written. If anything s
 
 ## What a spec should be
 
-A spec states the outcomes of one change: behaviour and qualities that can be seen from outside the system, not how it is built. The functional requirements are written in Gherkin: each group of functionality is a `Feature`, and each requirement is a `Rule` whose description holds one sentence using "shall" and a rationale, with its id and status as tags and its examples as `Example` and `Scenario Outline` blocks. A requirement's source is the spec's authors unless it names another. Quality requirements are prose: each has a measure and a line saying how it is checked, and covers what no example can show. An agent should be able to build the change from the spec, and write its acceptance tests from the examples, without guessing.
+A spec states the outcomes of one change: behaviour and qualities that can be seen from outside the system, not how it is built. The functional requirements are written in Gherkin: each group of functionality is a `Feature`, and each requirement is a `Rule` whose description holds one sentence using "shall" and a rationale, with its id as a tag and its examples as `Example` and `Scenario Outline` blocks. A requirement's source is the spec's authors unless it names another. Quality requirements are prose: each has a measure and a line saying how it is checked, and covers what no example can show. An agent should be able to build the change from the spec, and write its acceptance tests from the examples, without guessing.
 
 ## What you check
 
 Work through these in order. For each, note every problem you find.
+
+A finding is something only the person can settle. Leave out what a test or the build would catch: what one of the spec's examples already pins down, a choice the build can make without changing what a caller sees, and an edge case no caller relies on, which generated tests in the plan will find.
 
 1. **Could you build it without guessing?** Read the whole spec as if you had to build the change tomorrow. Wherever you would have to decide something the spec does not decide, such as a value, a boundary, an error case or what happens to existing data, that is a finding. Report a case only when a caller relies on its result, two reasonable builds would decide it differently, or it would lose data the person did not ask to lose. Do not report misuse the caller asks for, or one failure common to any system, such as a full disk, for each cause: a general rule covers those.
 2. **Explain each requirement back.** For each requirement, write in one or two sentences, in your own words, what it asks for. Do this before reading its examples, then check your explanation against the examples. Wherever they disagree, or you could explain it two ways, the requirement is unclear.
