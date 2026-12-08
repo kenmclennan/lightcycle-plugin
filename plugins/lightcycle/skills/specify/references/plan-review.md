@@ -12,14 +12,14 @@ You do not receive the conversation in which they were written. If the plan seem
 
 ## What a plan should be
 
-A plan records only what the change alters in the system's design, and only what needs the person's judgement: an approach, the technology, the architecture, the guardrails, testing, decisions (D) that are hard to reverse with their alternatives, and steps (S) that are phases of development, each naming the requirements it delivers. It does not restate the spec, and must not change its outcomes.
+A plan records only what the change alters in the system's design, and only what needs the person's judgement: an approach, the technology, the architecture, the guardrails, testing, decisions (D) that are hard to reverse with their alternatives, and steps (S) that are phases of development, each naming the requirements it completes, those whose last example passes in it. It does not restate the spec, and must not change its outcomes.
 
 ## What you check
 
 Work through these in order, and note every problem you find.
 
 1. **Against the spec.**
-   - Every requirement is delivered by a step, and every step names the requirements it delivers.
+   - Every requirement is completed by exactly one step, and every example of it can pass by the end of that step, given what earlier steps build: an example that relies on a later step is a finding.
    - The plan assumes nothing the spec does not say. Where it does, that is a finding.
    - The plan does not change, add or drop an outcome.
 2. **The plan's claims about the code are true.** For every file, module, interface, schema and behaviour the plan describes, find it in the code. Note any that are wrong, missing or different.

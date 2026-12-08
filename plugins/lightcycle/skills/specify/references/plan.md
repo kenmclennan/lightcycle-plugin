@@ -84,12 +84,12 @@ The rejected options are recorded so the decision can be reopened if what it ass
 
 ## Steps
 
-The steps are the phases of development, giving the build its direction, not lists of changes to make. Each step names the requirements it delivers and what it proves when it is done:
+The steps are the phases of development, giving the build its direction, not lists of changes to make. Each step names the requirements it completes, meaning those whose last example passes in it, and what it proves when it is done. A requirement's examples often lean on other requirements, such as an example that reads a spec back through an export, so map each example to the step that can first pass it, and name the requirement in the step where its last one does. Where a step needs part of a later requirement to pass its own examples, its text names that part, such as the export of a new spec, so the build has it in scope:
 
 ```markdown
 ### S1 Walking skeleton
 
-`new` and reading a spec back, end to end through the CLI, with the guardrails and CI in place. Delivers R1, R3 and R13.
+Creating a spec and reading it back through its export, end to end through the CLI, with the guardrails and CI in place. Completes creating a spec (R1) and adding the extension (R3).
 ```
 
 Within a step, the build takes one requirement's acceptance test at a time: it writes the test, adds the test operations it needs, makes it pass and commits, and each is reviewed. Order the steps so the first proves the whole path works, and the first test of the first step fails on the system as it is today.
@@ -113,9 +113,9 @@ This plan says how the change in the [<ID> spec](spec.md) will be built: <the ch
 
 ## The planning checks
 
-Run these when every section is agreed, before the plan review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when every section is agreed, before the plan review, and again after any change to an agreed section, before the next review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
-1. **Every requirement is delivered.** Each requirement in the spec is named by a step, and each step names the requirements it delivers.
+1. **Every requirement is completed.** Each requirement in the spec is named by exactly one step, the one where its last example passes, and each of its examples can pass by the end of that step.
 2. **Nothing restates the spec, and nothing is there the build would do anyway.** Apply the removal test to each line.
 3. **It follows the codebase.** Each departure from the codebase's conventions or design says so and why.
 4. **Every guardrail has a check** that runs in CI.
