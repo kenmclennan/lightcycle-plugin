@@ -19,7 +19,7 @@ Check only what the diff changed, and how it sits with the rest of the document.
 4. **Behaviour with no source:** the item adds a behaviour, value or message that neither the spec nor the person gave.
 5. **An untrue claim about the code or a tool:** something the item names that does not exist, or does not behave as stated. Check each claim you can, and say which you could not.
 
-Never report what one of the spec's examples already pins down, such as an exact message or a case an example covers: the acceptance tests will catch it, and writing it into the plan restates the spec. Never report a choice the build can make itself, such as build tooling, configuration, or how errors map to the messages the examples pin. Leave out wording, unless it makes the item read two ways.
+Never report what one of the spec's examples already pins down, such as an exact message or a case an example covers: the acceptance tests will catch it, and writing it into the plan restates the spec. Never report a choice the build can make itself, such as build tooling, configuration, or how errors map to the messages the examples pin. Never ask the item to pin down what any standard implementation already settles, such as how a sort places accents and punctuation, unless a reader would notice the difference. Leave out wording, unless it makes the item read two ways.
 
 An edge case outside the examples is not a case to add to the item. In a plan, report it as missing coverage in the Testing section, naming the property, fuzz target or fault injection that would find it.
 
