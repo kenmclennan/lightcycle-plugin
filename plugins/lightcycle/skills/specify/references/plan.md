@@ -35,7 +35,10 @@ A plan has these sections, written in this order as the conversation reaches eac
    - **Internal interfaces:** the ports other than repositories, which belong to the application layer, and the core's own API. The external interface is in the spec.
    - **Qualities:** how the design handles each quality the change reaches: security, concurrency, fault handling, scalability and efficiency, and where relevant control and events, distribution, integration and variability. One line each; leave out the ones the change does not reach.
 4. **Guardrails:** the checks that hold the architecture in place, such as dependency rules, each with what it enforces and how it runs.
-5. **Testing:** how the acceptance tests reach the system, what is tested below them, and how CI runs.
+5. **Testing:** how the acceptance tests reach the system, what is tested below them, and how CI runs. Edge cases outside the spec's examples are covered here by generated tests, never listed as cases in the design:
+   - **Properties:** the invariants the spec states, such as text round-tripping exactly, or a change that changes nothing leaving the file alone.
+   - **Fuzz targets:** each reader of stored or input data, which for any input gives a value or a refusal, never a crash.
+   - **Fault injection:** each adapter that does I/O, such as a read-only file or a failed write.
 6. **Decisions:** only decisions that are hard to reverse and have significant implications, each with the alternatives considered. Smaller choices are stated in the section they belong to, or left to the build.
 7. **Steps:** the phases of development, in order.
 8. **Questions:** everything not yet answered, raised as the conversation reaches it, never seeded up front. The build cannot start until this is empty.
@@ -113,17 +116,18 @@ This plan says how the change in the [<ID> spec](spec.md) will be built: <the ch
 
 ## The planning checks
 
-Run these when every section is agreed, before the plan review, and again after any change to an agreed section, before the next review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when the person has settled every section, before the plan review, and again after any change, before the next review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
 1. **Every requirement is completed.** Each requirement in the spec is named by exactly one step, the one where its last example passes, and each of its examples can pass by the end of that step.
 2. **Nothing restates the spec, and nothing is there the build would do anyway.** Apply the removal test to each line.
 3. **It follows the codebase.** Each departure from the codebase's conventions or design says so and why.
 4. **Every guardrail has a check** that runs in CI.
-5. **Each recorded decision earns its place:** hard to reverse, with significant implications, and its alternatives given.
-6. **The qualities were asked.** Each one the change reaches is covered.
-7. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two commands that refuse the same empty value, a check at entry and again at validation, or one rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
-8. **The first step fails today.** Name the code that shows its first test would fail on the system as it is.
-9. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
-10. **It fits one pull request.** If the steps show the change is too big for one, tell the person: it should be split into a sequence of specs.
-11. **Plain language.** The plan passes the checklist in `plain-language.md`.
-12. **No open questions.** The Questions section is empty.
+5. **Generated tests cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O. No edge case outside the examples is listed in the design instead.
+6. **Each recorded decision earns its place:** hard to reverse, with significant implications, and its alternatives given.
+7. **The qualities were asked.** Each one the change reaches is covered.
+8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two commands that refuse the same empty value, a check at entry and again at validation, or one rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
+9. **The first step fails today.** Name the code that shows its first test would fail on the system as it is.
+10. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
+11. **It fits one pull request.** If the steps show the change is too big for one, tell the person: it should be split into a sequence of specs.
+12. **Plain language.** The plan passes the checklist in `plain-language.md`.
+13. **No open questions.** The Questions section is empty.

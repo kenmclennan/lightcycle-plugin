@@ -14,18 +14,35 @@ You do not receive the conversation in which they were written. If the plan seem
 
 A plan records only what the change alters in the system's design, and only what needs the person's judgement: an approach, the technology, the architecture, the guardrails, testing, decisions (D) that are hard to reverse with their alternatives, and steps (S) that are phases of development, each naming the requirements it completes, those whose last example passes in it. It does not restate the spec, and must not change its outcomes.
 
+## What counts as a finding
+
+A finding is something only the person can settle. Report only these kinds:
+
+1. **A design choice the tests cannot force:** one a build could make several ways that all pass the spec's examples, where the way chosen matters beyond the examples, such as the shape of a request between layers or where a rule is built. It is a finding when the plan leaves it unmade, or makes it two ways.
+2. **An outcome the spec leaves open:** the plan needs a behaviour the spec does not decide.
+3. **A contradiction:** the plan contradicts the spec, the code's architecture rules, or itself.
+4. **Behaviour with no source:** the plan adds a behaviour, value or message that neither the spec nor the person gave.
+5. **An untrue claim about the code or a tool:** a file, module, interface, schema, behaviour or tool option the plan describes that is missing or different.
+6. **Missing coverage:** an edge case outside the spec's examples that no property, fuzz target or fault injection in the plan's Testing section would find. Report it against the Testing section, naming the generated test that would find it, never as a case to list in the design.
+
+Never report:
+
+- what one of the spec's examples already pins down, such as an exact message or a case an example covers: the acceptance tests will catch it;
+- a choice the build can make itself, such as build tooling, configuration, or how errors map to the messages the examples pin;
+- wording, unless it makes the plan read two ways.
+
 ## What you check
 
-Work through these in order, and note every problem you find.
+Work through these in order. Report only what is one of the kinds above.
 
 1. **Against the spec.**
    - Every requirement is completed by exactly one step, and every example of it can pass by the end of that step, given what earlier steps build: an example that relies on a later step is a finding.
-   - The plan assumes nothing the spec does not say. Where it does, that is a finding.
+   - The plan assumes nothing the spec does not say.
    - The plan does not change, add or drop an outcome.
-2. **The plan's claims about the code are true.** For every file, module, interface, schema and behaviour the plan describes, find it in the code. Note any that are wrong, missing or different.
-3. **Nothing is missed.** Search the code for what the change affects that the plan does not mention: other callers of an API, function or table the change alters; tests that already pin the behaviour being changed; configuration and data the change depends on.
+2. **The plan's claims about the code and tools are true.** For every file, module, interface, schema, behaviour and tool the plan describes, find it in the code or the tool's documentation. Note any that are wrong, missing or different.
+3. **Nothing is missed.** Search the code for what the change affects that the plan does not mention: other callers of an API, function or table the change alters; tests that already pin the behaviour being changed; data the change depends on. Report one where it makes a claim in the plan untrue or leaves a design choice open.
 4. **It fits the codebase.** The plan follows the codebase's existing patterns and architecture rules, or says where and why it does not.
-5. **Nothing is padding.** A line that restates the spec, or that the build would do anyway, or a recorded decision that is neither hard to reverse nor significant, is a finding.
+5. **Generated tests cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O.
 6. **Migrations work.** Any migration works against the current schema and the data it will meet.
 7. **The steps work in order.** The first step's first test fails on the system as it is today, and each step can be built and passed before the next.
 8. **Size.** The change fits in one pull request. If it does not, say so.

@@ -68,7 +68,7 @@ The functional requirements are written in Gherkin, so that the spec's examples 
 
 - **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as creating a record, its content, its metadata, validation, export and help, never in the order they were discussed. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
 - **Each requirement is a `Rule`.** The rule's name is its one-line heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale.
-- **Each requirement's id and status are tags** on the rule, such as `@R14 @agreed`.
+- **Each requirement's id is its tag** on the rule, such as `@R14`. No tag records whether it is settled.
 - **Each example is an `Example`,** or a `Scenario Outline` with an `Examples:` table when the cases differ only in their values.
 
 ### Rules about the system, and rules about each channel
@@ -115,7 +115,7 @@ Every requirement has examples, and every example belongs to exactly one require
 - Each step names an operation the system actually offers through the channel's driver, and the step that checks the result reads the system back through one of them, such as "reading the spec from `late-fees.mspec` shows the title". Never use a word from a channel the requirement does not cover, such as "opening" a file in a CLI.
 - An example that only restates the sentence adds nothing. Examples earn their place on the boundaries.
 - Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
-- When a third-party tool decides an example's outcome, such as a linter, a parser or a file format, run the example through that tool before the person agrees it, and record the result. An outcome nobody ran is a guess.
+- When a third-party tool decides an example's outcome, such as a linter, a parser or a file format, run the example through that tool before the person settles it, and record the result. An outcome nobody ran is a guess.
 - A requirement nothing can observe, such as "timestamps cannot be set directly", may have no example. Say so in its rationale, and check it in the plan instead.
 
 ### The public interface
@@ -141,7 +141,7 @@ A requirement's number is its id: never reuse or renumber one, because the perso
 Feature: Late fees
   The invoice service adds a late fee to an invoice left unpaid.
 
-  @R2 @agreed
+  @R2
   Rule: The late fee is 5% of the unpaid amount, capped at £50
     WHEN the invoice service adds a late fee to an invoice, the invoice
     service SHALL set the fee to 5% of the unpaid amount, up to a maximum of
@@ -169,11 +169,11 @@ A quality requirement states how well the system must do something, with a measu
 
 ### Asking the characteristics
 
-Once the functional requirements are agreed, ask the person about each of the nine ISO/IEC 25010:2023 characteristics in turn, one at a time. Each characteristic is a prompt to look at the change from a new side, not a slot to fill. A question may find:
+Once the person has settled the functional requirements, ask them about each of the nine ISO/IEC 25010:2023 characteristics in turn, one at a time. Each characteristic is a prompt to look at the change from a new side, not a slot to fill. A question may find:
 
 - **Nothing.** Move on, and write nothing: an absence is not a requirement to be met.
 - **Behaviour an example can show,** such as text kept exactly as given, an error that says what was wrong, or a file never left half written. Write it as a functional requirement in the group it belongs to, in Gherkin, even though a quality question found it.
-- **A defect in an agreed functional requirement.** The characteristics are a second pass over the functional requirements as well as a source of new ones. Reopen the requirement, set it back to `@in-discussion`, and work it through again.
+- **A defect in a settled functional requirement.** The characteristics are a second pass over the functional requirements as well as a source of new ones. Reopen the requirement and work it through again.
 - **A measurable quality** no example can show. Write it as a quality requirement.
 - **Something about how the system is built, tested or delivered,** such as the test suite or the release process. It is not an outcome of this change: it belongs in the plan, or in its own item.
 
@@ -195,7 +195,7 @@ The characteristic names follow the arc42 quality model's account of ISO/IEC 250
 
 A quality requirement is prose, not Gherkin, because a measurement or an architecture check is not a scenario through the system. Write each under a level 3 heading with its id and title, then:
 
-- a line naming its characteristic and its status: `Characteristic: performance efficiency. Status: in discussion.`;
+- a line naming its characteristic: `Characteristic: performance efficiency.`;
 - the EARS sentence, with a value a measurement can check and the conditions it is measured under;
 - the rationale, beginning "Rationale:";
 - a line beginning "How it is checked:" naming the kind of check, such as a benchmark or an architecture check, and what it counts. Where and how often it runs belongs in the plan.
@@ -205,7 +205,7 @@ Before writing one, ask whether an example through the channel's driver could sh
 ```markdown
 ### R25 Every command finishes within 1 second
 
-Characteristic: performance efficiency. Status: in discussion.
+Characteristic: performance efficiency.
 
 WHEN a person or an agent runs any command on a spec whose background statement is 10,000 words long, Morpheus SHALL finish the command within 1 second in at least 95 of every 100 runs, on the reference machine: an Apple M3, with the spec on its local disk and no other heavy load.
 
@@ -264,7 +264,7 @@ Out of scope:
 Feature: <group>
   <what the group covers>
 
-  @R1 @in-discussion
+  @R1
   Rule: <one-line heading>
     <EARS sentence>
 
@@ -280,7 +280,7 @@ Feature: <group>
 
 ### R<n> <one-line heading>
 
-Characteristic: <characteristic>. Status: in discussion.
+Characteristic: <characteristic>.
 
 <EARS sentence with a measure>
 
@@ -295,11 +295,11 @@ How it is checked: <the kind of check and what it counts>
 
 ## The drafting checks
 
-Run these when every requirement is agreed and every quality characteristic has been asked, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when the person has settled every requirement and every quality characteristic has been asked, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
 1. **The Gherkin parses.** Run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
-3. **Each requirement is complete.** It has a rationale, a status tag and examples, or says in its rationale why it has none.
+3. **Each requirement is complete.** It has a rationale, an id tag and examples, or says in its rationale why it has none.
 4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group.
 5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question.
 6. **Each step is an operation the channel offers.** No step uses a word from another channel.
