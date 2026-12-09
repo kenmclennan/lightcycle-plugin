@@ -130,9 +130,9 @@ For each command, decide with the person what happens to input it should not acc
 
 Do not write out help text or messages word for word: the requirements decide what they must say, and exact wording would only make the tests break on every rephrasing. Text the person must agree as text, such as a guide an agent reads, goes in Resources as its own file.
 
-### Cross-references
+### Requirements stand alone
 
-A requirement's number is its id: never reuse or renumber one, because the person may already have referred to it. Numbers are given in the order requirements are written, so after grouping they do not run in order. A reference gives the number and the title, such as "(R14 Validate a spec)", because a bare number tells the reader nothing.
+A requirement's number is its id: never reuse or renumber one, because the person may already have referred to it. Numbers are given in the order requirements are written, so after grouping they do not run in order. A requirement never refers to another requirement, in its rule, its rationale or its examples. It becomes an acceptance test, which cannot follow a reference, and a reader would have to take in the other requirement before this one. State what the requirement needs itself, and put a definition that several requirements share in the glossary. Only Resources and the plan point at a requirement, with its number and title, such as "(R14 Validate a spec)", because a bare number tells the reader nothing.
 
 A requirement or a glossary entry never names another spec or refers to another spec's requirements. Both outlive the spec, as acceptance tests and in the product's glossary, where such a reference is left dangling. State the rule itself, or rely on a rule already written for every case, such as one for every command. Only the Background and the Scope, which describe this one change, may name another spec.
 
@@ -318,7 +318,7 @@ Run these when the person has settled every requirement and every quality charac
 13. **The spec says nothing about its own format.** No passage explains how the spec is written.
 14. **Other tools and people are named only where the change depends on them.** Each tool, product or system named is one the system must work with; each real person is an author, a source or the subject of a requirement; examples use made-up names.
 15. **The spec agrees with itself.** For each input, list every way it enters the system, such as each command or option that takes it, and check that every rule on that input covers all of them. For each case decided for one operation, such as a missing folder, check the operations beside it decide it too, the same way. Quote each message in one set of words wherever it appears. Check each example's output against every other requirement it touches, such as an export against the requirement on how it is read back.
-16. **Cross-references resolve.** Each gives a number and title that match a requirement. No requirement or glossary entry names another spec.
+16. **Requirements stand alone.** No requirement refers to another requirement or names another spec, and no glossary entry names another spec. Each pointer from Resources gives a number and title that match a requirement.
 17. **Every resource is listed and linked,** and every link in Resources opens.
 18. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
 19. **No open questions.** The Questions section is empty.
