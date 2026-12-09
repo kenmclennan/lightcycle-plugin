@@ -25,13 +25,29 @@ def is_free_text(stripped):
     return True
 
 
-def format_table(rows):
+def table_problems(cells):
+    header = cells[0]
+    problems = []
+
+    if any(cell == "" for cell in header):
+        problems.append("its header has an empty cell")
+
+    if any(len(row) != len(header) for row in cells[1:]):
+        problems.append("a row has a different number of cells from its header")
+
+    return problems
+
+
+def format_table(rows, start, problems):
     indent = " " * indent_of(rows[0])
     cells = []
 
     for row in rows:
         parts = CELL_SPLIT.split(row.strip())
         cells.append([part.strip() for part in parts[1:-1]])
+
+    for problem in table_problems(cells):
+        problems.append(f"line {start + 1}: the table starting here is broken: {problem}")
 
     columns = max(len(row) for row in cells)
 
@@ -71,7 +87,7 @@ def wrap_paragraph(lines, width):
     )
 
 
-def format_block(lines, width):
+def format_block(lines, width, offset, problems):
     out = []
     i = 0
 
@@ -96,12 +112,13 @@ def format_block(lines, width):
 
         if stripped.startswith("|"):
             rows = []
+            start = offset + i
 
             while i < len(lines) and lines[i].strip().startswith("|"):
                 rows.append(lines[i])
                 i += 1
 
-            out.extend(format_table(rows))
+            out.extend(format_table(rows, start, problems))
             continue
 
         if is_free_text(stripped):
@@ -126,7 +143,7 @@ def format_block(lines, width):
     return out
 
 
-def format_markdown(text, width):
+def format_markdown(text, width, problems):
     lines = text.split("\n")
     out = []
     i = 0
@@ -136,13 +153,14 @@ def format_markdown(text, width):
 
         if lines[i].strip() == "```gherkin":
             i += 1
+            offset = i
             block = []
 
             while i < len(lines) and lines[i].strip() != "```":
                 block.append(lines[i])
                 i += 1
 
-            out.extend(format_block(block, width))
+            out.extend(format_block(block, width, offset, problems))
             continue
 
         i += 1
@@ -159,12 +177,21 @@ def main():
     parser.add_argument("--check", action="store_true", help="exit 1 if a file would change")
     args = parser.parse_args()
     changed = []
+    broken = False
 
     for path in args.files:
         with open(path, encoding="utf-8") as handle:
             before = handle.read()
 
-        after = format_markdown(before, args.width)
+        problems = []
+        after = format_markdown(before, args.width, problems)
+
+        for problem in problems:
+            print(f"{path}: {problem}", file=sys.stderr)
+
+        if problems:
+            broken = True
+            continue
 
         if after == before:
             continue
@@ -178,7 +205,7 @@ def main():
     for path in changed:
         print(("would reformat " if args.check else "reformatted ") + path)
 
-    sys.exit(1 if args.check and changed else 0)
+    sys.exit(1 if broken or (args.check and changed) else 0)
 
 
 if __name__ == "__main__":
