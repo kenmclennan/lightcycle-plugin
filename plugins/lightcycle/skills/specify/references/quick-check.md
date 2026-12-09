@@ -25,7 +25,7 @@ An edge case outside the examples is not a case to add to the item. In a plan, r
 
 ## What you report
 
-Report at most five findings, the most serious first. For each, suggest the fix that removes or narrows text before one that adds it. Do not edit anything.
+Report a finding only if two builds that both pass the examples would behave differently in a way a user, or an agent calling the system, would notice. "Nothing found" is the expected result for a well-drafted item: never add a finding to have something to report. Put the most serious first. For each, suggest the fix that removes or narrows text before one that adds it. Do not edit anything.
 
 ```markdown
 ## Quick check: <the item>
