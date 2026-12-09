@@ -100,7 +100,7 @@ Rules for the sentence:
 - Describe the trigger as what the person or caller does, such as "a person or an agent sets the title", not as a request to the system.
 - Write a value a test can check: "30 days", "HTTP 401", "within 2 seconds". Never "soon", "large", "fast" or "as appropriate".
 - Say only what the system can observe. A system cannot tell who is calling it, so a requirement never depends on the kind of caller: it names what the caller asks for, such as an output format, or what the system records as given.
-- One requirement may hold several closely related decisions, as a short statement of rules beneath the sentence, such as the layout of an export. Split it when the decisions could change independently.
+- A requirement holds one decision: one EARS sentence, or two that cannot change apart, of about 40 words at most. A long requirement is hard to read and hard to check, so split it into requirements of their own. The exception is a list that is the public interface, such as a CLI's commands. When you split a settled requirement, compare the spec before and after: every SHALL, condition and qualifier must land in a rule, not only in a rationale or an example.
 
 ### Rationale and source
 
@@ -116,6 +116,8 @@ Every requirement has examples, and every example belongs to exactly one require
 - An example that only restates the sentence adds nothing. Examples earn their place on the boundaries.
 - Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
 - When a third-party tool decides an example's outcome, such as a linter, a parser or a file format, run the example through that tool before the person settles it, and record the result. An outcome nobody ran is a guess.
+- When a requirement checks one part of a larger output, such as one section of an export, an example shows only that part, and one example shows where the part sits. An example that shows the whole output grows with every later change.
+- Keep steps short. Gherkin keeps each step on one line, so put the setup every example shares in a `Background` and long values in an example table.
 - A requirement nothing can observe, such as "timestamps cannot be set directly", may have no example. Say so in its rationale, and check it in the plan instead.
 
 ### The public interface
@@ -301,7 +303,7 @@ How it is checked: <the kind of check and what it counts>
 
 Run these when the person has settled every requirement and every quality characteristic has been asked, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
-1. **The Gherkin parses.** Run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
+1. **The Gherkin parses and is formatted.** Run `scripts/format-gherkin.py` on the spec, which aligns every example table and wraps the free text in each `gherkin` block at 80 characters; prettier does not touch fenced blocks. Then run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
 3. **Each requirement is complete.** It has a rationale, an id tag and examples, or says in its rationale why it has none.
 4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group.
