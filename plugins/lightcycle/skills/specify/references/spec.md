@@ -305,7 +305,7 @@ Run these when the person has settled every requirement and every quality charac
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
 3. **Each requirement is complete.** It has a rationale, an id tag and examples, or says in its rationale why it has none.
 4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group.
-5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question.
+5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question. When a change removes or narrows something the system does today, one wrong implementation is always to add the new way and keep the old: the requirement names what is removed, and an example shows it refused.
 6. **Each step is an operation the channel offers.** No step uses a word from another channel.
 7. **The change is visible today.** At least one example fails on the system as it is today. Name it, and the code that shows it would fail.
 8. **Claims and figures are true and sourced.** Every statement about how the system works today has evidence you have checked, as a file and line. Every figure has a source a reader can check, and is stated no more firmly than that source supports.
