@@ -6,7 +6,7 @@ The **engine** is a separate pipx-installed Python program (the pool, the store,
 
 ## Install
 
-```
+```text
 /plugin marketplace add kenmclennan/lightcycle-plugin
 /plugin install lightcycle@lightcycle
 ```
@@ -41,7 +41,7 @@ The plugin owns getting the engine onto the machine and keeping it current; the 
 
 ## Layout
 
-```
+```text
 .claude-plugin/marketplace.json     # catalogs the one plugin
 plugins/lightcycle/
 ├── .claude-plugin/plugin.json       # metadata (no version -> every commit is an update)
