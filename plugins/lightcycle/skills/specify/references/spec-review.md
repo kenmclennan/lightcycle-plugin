@@ -27,10 +27,11 @@ A finding is something only the person can settle. Leave out what a test or the 
 6. **Is each quality requirement really one?** A quality requirement an example through the system could show, or one about how the system is built, tested or delivered, is a finding.
 7. **Is every name needed?** A tool, product or system named as an example or an origin, rather than as something the system must work with, or a real person named other than as an author, a source or the subject of a requirement, is a finding.
 8. **Does each requirement depend only on what the system can observe?** A requirement that needs the system to know who is calling it, or an example step the channel's driver could not carry out, is a finding.
-9. **Plain language.** Answer these questions:
-   - What is the change, why is it being made, and what is the person asked to agree?
-   - Which terms did you have to guess the meaning of?
-   - Which sentences did you have to read more than once?
+9. **Would each rationale persuade you?** Read each rationale as a reviewer deciding whether to accept the requirement. One that states only a benefit or a virtue, such as that a design is easier or simpler, without saying what goes wrong without the requirement or which alternative it beat and why, is a finding.
+10. **Plain language.** Answer these questions:
+    - What is the change, why is it being made, and what is the person asked to agree?
+    - Which terms did you have to guess the meaning of?
+    - Which sentences did you have to read more than once?
 
 ## What you report
 
