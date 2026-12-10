@@ -104,7 +104,17 @@ Rules for the sentence:
 
 ### Rationale and source
 
-The rationale is the why behind the requirement's what. Write it from the reasons the person actually gave: why they made this decision, and the alternatives it rules out. Keep only the reasons that justify the requirement; cut points about future options or other parts of the system. Begin it with "Rationale:" on its own paragraph in the rule's description, so a tool can tell it from the EARS sentence.
+The rationale is the why behind the requirement's what. It lets a later reader judge the requirement: whether it is still needed, and when to revisit it. It states:
+
+- **The need:** what goes wrong without the requirement, and for whom.
+- **The decision,** where a real choice was made: the alternative rejected and what decided it, so a reader can tell what change in conditions would overturn it.
+
+Write it from the reasons the person actually gave, in their terms. A plausible benefit you supply yourself, such as that a design is easier for agents, is a guess however reasonable it sounds, and a reviewer is rightly not persuaded by it: ask the person why instead. Name a concrete consequence, never a bare virtue such as simpler, clearer or consistent. Leave out anything about how the spec itself is written, such as that a list of commands is a public contract. Keep only the reasons that justify the requirement; cut points about future options or other parts of the system.
+
+- Fails: "Rationale: a feature is given whole because agents already write features that way."
+- Passes: "Rationale: holding the feature whole lets Gherkin's parser decide what is valid. Holding rules and examples as parts with ids of their own was rejected: their ids would have to be kept in step with text an agent rewrites freely."
+
+Begin it with "Rationale:" on its own paragraph in the rule's description, so a tool can tell it from the EARS sentence.
 
 The source says whom to go back to about a requirement. A spec names its authors in its front matter, and a requirement's source is its authors unless it says otherwise. Add a line "Source:" to a rule's description only when the source is someone or something else: a person by name, or a link to a record a reader can open, such as a document, an issue or a pull request comment. Never write "the person", and never a date or a description of a discussion nobody can open.
 
@@ -305,7 +315,7 @@ Run these when the person has settled every requirement and every quality charac
 
 1. **The Gherkin parses and is formatted.** Run `scripts/format-gherkin.py` on the spec, which aligns every example table and wraps the free text in each `gherkin` block at 80 characters; prettier does not touch fenced blocks. It also reports a table whose header has an empty cell, or whose rows differ in their number of cells, and leaves that file unchanged: a Gherkin parser accepts such a table, and an example row merged into the row above never runs. Fix each table it names. Then run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
-3. **Each requirement is complete.** It has a rationale, an id tag and examples, or says in its rationale why it has none.
+3. **Each requirement is complete.** It has a rationale, an id tag and examples, or says in its rationale why it has none. Each rationale states the need, and the rejected alternative where a real choice was made, in reasons the person gave: none rests on a benefit you supplied or on a bare virtue.
 4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group.
 5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question. When a change removes or narrows something the system does today, one wrong implementation is always to add the new way and keep the old: the requirement names what is removed, and an example shows it refused.
 6. **Each step is an operation the channel offers.** No step uses a word from another channel.
