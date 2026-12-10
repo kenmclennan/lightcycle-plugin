@@ -16,7 +16,7 @@ The plan never changes the spec. If planning shows that an outcome in the spec i
 
 ## How it is written
 
-- **Never restate the spec.** Its outcomes, its external interface and its examples are already agreed, and its examples are the acceptance tests. Point to a requirement by its id where the design depends on it.
+- **Never restate the spec.** Its outcomes, its external interface and its examples are already agreed, and its examples are the acceptance tests. Point to a requirement by its heading where the design depends on it.
 - **Leave out what the build would do anyway.** For each line, ask whether removing it would change what gets built. If it would not, remove it.
 - **The sections are prompts, not slots.** Leave out a section with nothing to say; never fill one to match the template.
 - **Start from the codebase as it is.** Follow its conventions and existing design. Where the plan departs from one, say so and why. In a new repository, start from the person's conventions in their other projects and any template the project starts from, and write them as this codebase's own: the plan never names the project they came from, since a reader of this plan cannot see it.
@@ -59,7 +59,7 @@ A change that adds comments to a spec, in a codebase built by layer with domain-
 ```markdown
 **Domain**
 
-- Aggregates: `Spec` (changed): holds its comments, and refuses a reply to a comment that does not exist (R4).
+- Aggregates: `Spec` (changed): holds its comments, and refuses a reply to a comment that does not exist (Reply to a comment).
 - Entities: `Comment` (new): its text, its author and its replies.
 
 **Application**
@@ -92,7 +92,7 @@ The steps are the phases of development, giving the build its direction, not lis
 ```markdown
 ### S1 Walking skeleton
 
-Creating a spec and reading it back through its export, end to end through the CLI, with the guardrails and CI in place. Completes creating a spec (R1) and adding the extension (R3).
+Creating a spec and reading it back through its export, end to end through the CLI, with the guardrails and CI in place. Completes "Create a spec" and "Add the extension".
 ```
 
 Within a step, the build takes one requirement's acceptance test at a time: it writes the test, adds the test operations it needs, makes it pass and commits, and each is reviewed. Order the steps so the first proves the whole path works, and the first test of the first step fails on the system as it is today.

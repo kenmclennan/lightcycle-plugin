@@ -36,15 +36,15 @@ The rules are grouped by the four principles of the ISO 24495-1 plain language s
 
 ### State each rule in one place only
 
-- Fails: the 30-day limit appears in the Background, in R2 and in the Glossary.
-- Passes: R2 states the 30-day limit. No other part repeats it, and no other requirement refers to it.
+- Fails: the 30-day limit appears in the Background, in the late-fee requirement and in the Glossary.
+- Passes: the late-fee requirement states the 30-day limit. No other part repeats it, and no other requirement refers to it.
 
-### Say what a requirement is about before its id
+### Refer to a requirement by its heading
 
-A bare id such as "R15" makes the reader stop and look it up. In a plan, say what the requirement is about in plain words and put its id after it in brackets, for tracing. In a spec, only Resources point at a requirement, with its id and title.
+A bare id such as "R15" makes the reader stop and look it up, so requirements have none. A plan, and the Resources section of a spec, name a requirement by its heading.
 
 - Fails: "markdownlint 0.42.2, the version R15 names."
-- Passes: "markdownlint 0.42.2, the version the spec requires for linting a background statement (R15)."
+- Passes: "markdownlint 0.42.2, the version the spec requires (Lint the background statement)."
 
 ### Use bold only for the labels the document's structure defines
 
@@ -61,7 +61,7 @@ A bare id such as "R15" makes the reader stop and look it up. In a plan, say wha
 
 ### Use one term for each thing
 
-- Fails: R1 says "late fee" and R3 says "penalty".
+- Fails: one requirement says "late fee" and another says "penalty".
 - Passes: every requirement says "late fee".
 - Source: digital.gov, "Short and simple".
 
