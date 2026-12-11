@@ -151,12 +151,15 @@ def format_markdown(text, width, problems):
     while i < len(lines):
         out.append(lines[i])
 
-        if lines[i].strip() == "```gherkin":
+        opening = re.fullmatch(r" {0,3}(`{3,})gherkin\s*", lines[i])
+
+        if opening:
+            closing = re.compile(r" {0,3}`{%d,}\s*" % len(opening.group(1)))
             i += 1
             offset = i
             block = []
 
-            while i < len(lines) and lines[i].strip() != "```":
+            while i < len(lines) and not closing.fullmatch(lines[i]):
                 block.append(lines[i])
                 i += 1
 
