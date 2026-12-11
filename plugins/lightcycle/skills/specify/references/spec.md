@@ -66,10 +66,9 @@ The first three sections are the spec's context: they summarise the spec and giv
 
 The functional requirements are written in Gherkin, so that the spec's examples are the acceptance tests with no translation, and each requirement's reason travels into the codebase with its feature file.
 
-- **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as creating a record, its content, its metadata, validation, export and help, never in the order they were discussed. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
-- **Each requirement is a `Rule`.** The rule's name is its one-line heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale.
-- **Each requirement's id is its tag** on the rule, such as `@R14`. No tag records whether it is settled.
-- **Each example is an `Example`,** or a `Scenario Outline` with an `Examples:` table when the cases differ only in their values.
+- **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as creating a record, its content, its metadata, validation, export and help, never in the order they were discussed. Name the feature with a verb-led statement of what a person or the system does, such as "Apply late fees to unpaid invoices", never a noun such as "Late fees", which names a topic without saying what happens. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
+- **Each requirement is a `Rule`.** The rule's name is its one-line heading, and no two requirements in a spec share one: people, the plan and Resources refer to a requirement by its heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale. A rule has no tag and no number.
+- **Each example is an `Example`,** or a `Scenario Outline` with an `Examples:` table when the cases differ only in their values. Its name states the case and what happens in it, such as "A fee over the cap is held at £50" rather than "The fee on £1,500", so a failing test says which behaviour broke.
 
 ### Rules about the system, and rules about each channel
 
@@ -142,20 +141,19 @@ Do not write out help text or messages word for word: the requirements decide wh
 
 ### Requirements stand alone
 
-A requirement's number is its id: never reuse or renumber one, because the person may already have referred to it. Numbers are given in the order requirements are written, so after grouping they do not run in order. A requirement never refers to another requirement, in its rule, its rationale or its examples. It becomes an acceptance test, which cannot follow a reference, and a reader would have to take in the other requirement before this one. State what the requirement needs itself, and put a definition that several requirements share in the glossary. Only Resources and the plan point at a requirement, with its number and title, such as "(R14 Validate a spec)", because a bare number tells the reader nothing.
+A requirement has no number. A heading says what the requirement is about, where a number makes the reader stop and look it up. A requirement never refers to another requirement, in its rule, its rationale or its examples. It becomes an acceptance test, which cannot follow a reference, and a reader would have to take in the other requirement before this one. State what the requirement needs itself, and put a definition that several requirements share in the glossary. Only Resources and the plan point at a requirement, by its heading, such as "(Validate a spec)".
 
 A requirement or a glossary entry never names another spec or refers to another spec's requirements. Both outlive the spec, as acceptance tests and in the product's glossary, where such a reference is left dangling. State the rule itself, or rely on a rule already written for every case, such as one for every command. Only the Background and the Scope, which describe this one change, may name another spec.
 
 ### A complete group
 
 ````markdown
-### Late fees
+### Apply late fees to unpaid invoices
 
 ```gherkin
-Feature: Late fees
+Feature: Apply late fees to unpaid invoices
   The invoice service adds a late fee to an invoice left unpaid.
 
-  @R2
   Rule: The late fee is 5% of the unpaid amount, capped at £50
     WHEN the invoice service adds a late fee to an invoice, the invoice
     service SHALL set the fee to 5% of the unpaid amount, up to a maximum of
@@ -207,7 +205,7 @@ The characteristic names follow the arc42 quality model's account of ISO/IEC 250
 
 ### Writing a quality requirement
 
-A quality requirement is prose, not Gherkin, because a measurement or an architecture check is not a scenario through the system. Write each under a level 3 heading with its id and title, then:
+A quality requirement is prose, not Gherkin, because a measurement or an architecture check is not a scenario through the system. Write each under a level 3 heading with its title, then:
 
 - a line naming its characteristic: `Characteristic: performance efficiency.`;
 - the EARS sentence, with a value a measurement can check and the conditions it is measured under;
@@ -217,7 +215,7 @@ A quality requirement is prose, not Gherkin, because a measurement or an archite
 Before writing one, ask whether an example through the channel's driver could show it. If one could, it is a functional requirement.
 
 ```markdown
-### R25 Every command finishes within 1 second
+### Every command finishes within 1 second
 
 Characteristic: performance efficiency.
 
@@ -274,19 +272,18 @@ Out of scope:
 
 ## Functional requirements
 
-### <group>
+### <verb-led feature name>
 
 ```gherkin
-Feature: <group>
+Feature: <verb-led feature name>
   <what the group covers>
 
-  @R1
   Rule: <one-line heading>
     <EARS sentence>
 
     Rationale: <the reasons>
 
-    Example: <name>
+    Example: <the case and what happens>
       Given ...
       When ...
       Then ...
@@ -294,7 +291,7 @@ Feature: <group>
 
 ## Quality requirements
 
-### R<n> <one-line heading>
+### <one-line heading>
 
 Characteristic: <characteristic>.
 
@@ -315,8 +312,8 @@ Run these when the person has settled every requirement and every quality charac
 
 1. **The Gherkin parses and is formatted.** Run `scripts/format-gherkin.py` on the spec, which aligns every example table and wraps the free text in each `gherkin` block at 80 characters; prettier does not touch fenced blocks. It also reports a table whose header has an empty cell, or whose rows differ in their number of cells, and leaves that file unchanged: a Gherkin parser accepts such a table, and an example row merged into the row above never runs. Fix each table it names. Then run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
-3. **Each requirement is complete.** It has a rationale, an id tag and examples, or says in its rationale why it has none. Each rationale states the need, and the rejected alternative where a real choice was made, in reasons the person gave: none rests on a benefit you supplied or on a bare virtue.
-4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group.
+3. **Each requirement is complete.** It has a rationale and examples, or says in its rationale why it has none. Each rationale states the need, and the rejected alternative where a real choice was made, in reasons the person gave: none rests on a benefit you supplied or on a bare virtue.
+4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group. Each feature's name is a verb-led statement of what happens, each requirement's heading is unique in the spec, and each example's name states its case and what happens in it.
 5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question. When a change removes or narrows something the system does today, one wrong implementation is always to add the new way and keep the old: the requirement names what is removed, and an example shows it refused.
 6. **Each step is an operation the channel offers.** No step uses a word from another channel.
 7. **The change is visible today.** At least one example fails on the system as it is today. Name it, and the code that shows it would fail.
@@ -328,7 +325,7 @@ Run these when the person has settled every requirement and every quality charac
 13. **The spec says nothing about its own format.** No passage explains how the spec is written.
 14. **Other tools and people are named only where the change depends on them.** Each tool, product or system named is one the system must work with; each real person is an author, a source or the subject of a requirement; examples use made-up names.
 15. **The spec agrees with itself.** For each input, list every way it enters the system, such as each command or option that takes it, and check that every rule on that input covers all of them. For each case decided for one operation, such as a missing folder, check the operations beside it decide it too, the same way. Quote each message in one set of words wherever it appears. Check each example's output against every other requirement it touches, such as an export against the requirement on how it is read back.
-16. **Requirements stand alone.** No requirement refers to another requirement or names another spec, and no glossary entry names another spec. Each pointer from Resources gives a number and title that match a requirement.
+16. **Requirements stand alone.** No requirement refers to another requirement or names another spec, and no glossary entry names another spec. Each pointer from Resources gives a heading that matches a requirement.
 17. **Every resource is listed and linked,** and every link in Resources opens.
 18. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
 19. **No open questions.** The Questions section is empty.

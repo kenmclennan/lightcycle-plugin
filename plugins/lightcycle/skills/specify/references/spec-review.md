@@ -11,7 +11,7 @@ You do not receive the conversation in which the spec was written. If anything s
 
 ## What a spec should be
 
-A spec states the outcomes of one change: behaviour and qualities that can be seen from outside the system, not how it is built. The functional requirements are written in Gherkin: each group of functionality is a `Feature`, and each requirement is a `Rule` whose description holds one sentence using "shall" and a rationale, with its id as a tag and its examples as `Example` and `Scenario Outline` blocks. A requirement's source is the spec's authors unless it names another. Quality requirements are prose: each has a measure and a line saying how it is checked, and covers what no example can show. An agent should be able to build the change from the spec, and write its acceptance tests from the examples, without guessing.
+A spec states the outcomes of one change: behaviour and qualities that can be seen from outside the system, not how it is built. The functional requirements are written in Gherkin: each group of functionality is a `Feature`, and each requirement is a `Rule` whose description holds one sentence using "shall" and a rationale, known by its heading, with its examples as `Example` and `Scenario Outline` blocks. A requirement's source is the spec's authors unless it names another. Quality requirements are prose: each has a measure and a line saying how it is checked, and covers what no example can show. An agent should be able to build the change from the spec, and write its acceptance tests from the examples, without guessing.
 
 ## What you check
 
@@ -44,12 +44,12 @@ Use this format:
 
 ### Explanations
 
-- R1: <your explanation, in your own words>
-- R2: ...
+- <a requirement's heading>: <your explanation, in your own words>
+- <the next requirement's heading>: ...
 
 ### Findings
 
-1. **<item, such as R2>: <the problem in one line>.** <What you found, and the evidence: the text of the spec you are reading, and a file and line in the code where relevant.>
+1. **<item, such as a requirement's heading>: <the problem in one line>.** <What you found, and the evidence: the text of the spec you are reading, and a file and line in the code where relevant.>
 2. ...
 
 ### Plain language
