@@ -56,7 +56,12 @@ The first three sections are the spec's context: they summarise the spec and giv
 
 1. **Background:** the background statement. It sets the setting: what the system is, why the change exists and what it delivers, in a few paragraphs.
 2. **Scope:** what the change covers and what it leaves out, as bullet points under "In scope" and "Out of scope", and the specs it depends on or follows when it is part of a sequence. Each in-scope bullet becomes one or more requirements.
-3. **Glossary:** the domain terms the spec uses, each with one meaning, as a table with a column for the term and one for its meaning. Add a term when a reader could take it more than one way, or when the change introduces it. Once the change is delivered, its terms are merged into the product's glossary.
+3. **Glossary:** the domain's language: the nouns for the things people in the domain work with, and the verbs for what they do to them, each with the one meaning it has in this domain, as a table with a column for the term and one for its meaning. It serves two purposes. It names the domain's concepts, and it settles what a word means here when it means something else elsewhere: in the spec's own format, in software, or in everyday use. Its value outlives the spec: once the change is delivered, its terms are merged into the product's glossary, and the plan's types and operations and the tests' steps are named with them.
+   - **Include** every noun and verb of the domain the spec uses, even one whose meaning is ordinary, and a word a reader could take another way, saying which meaning it has here, such as "Statement (billing): the monthly summary of a customer's invoices and payments", not a statement in code or in speech.
+   - **Define** each term as the domain uses it, saying how it relates to the other terms, such as what holds what or what an action changes. A definition that only rewords a dictionary tells the reader nothing.
+   - **Leave out** a rule or a value, such as what counts as empty text or which number an invoice gets: a requirement states it. A copy in the glossary drifts from the requirement the first time either is amended.
+   - Fails: "Blank: text that is empty or only whitespace", a rule the examples show, and "Invoice: a bill sent to a customer", which says nothing a reader did not know.
+   - Passes: "Invoice: what a customer is billed for one month, holding one or more charges", "Late fee: a charge added to an invoice that is unpaid after its due date" and "Waive: remove a late fee from an invoice, keeping a record that it was charged".
 4. **Resources:** every file the spec leans on, such as wireframes, prompts or a guide's text, each linked and described in a line. It is the spec's manifest: anything in the spec folder's `assets/` is listed here.
 5. **Functional requirements:** behaviour the system must show, in Gherkin, grouped by functionality.
 6. **Quality requirements:** levels of quality the system must show that no example can show, each with a measure and the way it is checked, each classified by an ISO/IEC 25010 characteristic.
@@ -262,9 +267,9 @@ Out of scope:
 
 ## Glossary
 
-| Term   | Meaning            |
-| ------ | ------------------ |
-| <term> | <its one meaning>. |
+| Term   | Meaning                                                   |
+| ------ | --------------------------------------------------------- |
+| <term> | <its one meaning, and how it relates to the other terms>. |
 
 ## Resources
 
@@ -328,4 +333,5 @@ Run these when the person has settled every requirement and every quality charac
 16. **Requirements stand alone.** No requirement refers to another requirement or names another spec, and no glossary entry names another spec. Each pointer from Resources gives a heading that matches a requirement.
 17. **Every resource is listed and linked,** and every link in Resources opens.
 18. **Plain language.** The spec passes the checklist in `plain-language.md`, and uses one term for each thing across the spec and its resources.
-19. **No open questions.** The Questions section is empty.
+19. **The glossary is the domain's language.** List the nouns and verbs the requirements use for the domain's things and what is done to them: each is in the glossary, defined by how it relates to the others, and no entry is a rule or a value that an example shows.
+20. **No open questions.** The Questions section is empty.
