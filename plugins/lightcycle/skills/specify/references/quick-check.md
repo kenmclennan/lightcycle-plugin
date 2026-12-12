@@ -18,6 +18,7 @@ Check only what the diff changed, and how it sits with the rest of the document.
 3. **A contradiction:** the item contradicts the spec, another item, or itself, or uses a term differently from the glossary and the other items.
 4. **Behaviour with no source:** the item adds a behaviour, value or message that neither the spec nor the person gave.
 5. **An untrue claim about the code or a tool:** something the item names that does not exist, or does not behave as stated. Check each claim you can, and say which you could not.
+6. **An inexact term:** a word that does not say exactly what it stands for in this document's domain, such as a general word where the domain has its own, a verb that misdescribes a relation, or a technical term used outside its established meaning. Check the item against `plain-language.md`'s rule "Be exact about every term, and hold to it".
 
 Never report what one of the spec's examples already pins down, such as an exact message or a case an example covers: the acceptance tests will catch it, and writing it into the plan restates the spec. Never report a choice the build can make itself, such as build tooling, configuration, or how errors map to the messages the examples pin. Never ask the item to pin down what any standard implementation already settles, such as how a sort places accents and punctuation, unless a reader would notice the difference. Leave out wording, unless it makes the item read two ways.
 
@@ -25,7 +26,7 @@ An edge case outside the examples is not a case to add to the item. In a plan, r
 
 ## What you report
 
-Report a finding only if two builds that both pass the examples would behave differently in a way a user, or an agent calling the system, would notice. "Nothing found" is the expected result for a well-drafted item: never add a finding to have something to report. Put the most serious first. For each, suggest the fix that removes or narrows text before one that adds it. Do not edit anything.
+Report a finding of kinds 1 to 5 only if two builds that both pass the examples would behave differently in a way a user, or an agent calling the system, would notice. Report an inexact term whether or not builds would differ: every reader pays for it. "Nothing found" is the expected result for a well-drafted item: never add a finding to have something to report. Put the most serious first. For each, suggest the fix that removes or narrows text before one that adds it. Do not edit anything.
 
 ```markdown
 ## Quick check: <the item>

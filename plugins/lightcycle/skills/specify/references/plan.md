@@ -29,7 +29,7 @@ A plan has these sections, written in this order as the conversation reaches eac
 1. **Approach:** a lead-in for the reader. Its first sentence says what the plan is for and links the spec it builds, naming the change in a few words; then a few lines on the overall shape of what is built.
 2. **Technology:** the stack, and the libraries and packages the build pulls in, with versions where they matter. A first plan for a codebase sets it out; a later plan lists only what it adds or changes.
 3. **Architecture,** each part only where the change reaches it:
-   - **Domain model:** the central types, each named for what it is, what each owns, its rules and operations, and the repository interfaces it needs, the only ports the domain holds. Its terms go into the product's glossary.
+   - **Domain model:** the central types, each named for what it is, what each owns, its rules and operations, and the repository interfaces it needs, the only ports the domain holds. Its types and operations are named with the spec's glossary terms, and any new term goes into the product's glossary.
    - **Code structure:** the parts of the code, which may depend on which, and the one place each behaviour the spec reaches through several entry points is built.
    - **Data model:** what is stored, in what form, and how it is read and written.
    - **Internal interfaces:** the ports other than repositories, which belong to the application layer, and the core's own API. The external interface is in the spec.
