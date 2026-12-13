@@ -65,6 +65,20 @@ A bare id such as "R15" makes the reader stop and look it up, so requirements ha
 - Passes: every requirement says "late fee".
 - Source: digital.gov, "Short and simple".
 
+### Be exact about every term, and hold to it
+
+Be pedantic about terminology: the product's domain terms and technical terms alike. Each word should say exactly what a thing is, or how two things relate, so the reader never has to work out what a word stands for.
+
+- Use the word the domain uses for a thing. A general word is right only where the domain uses it for exactly that thing.
+- Choose the verb that describes the relation as it is, not one that only comes close.
+- Use a technical term only in its established meaning.
+- Use the established term where one exists, from the domain or from software, and never coin another for the same thing.
+- Check a term carried over from an earlier document as if it were new. Inheriting a term does not make it right.
+- Fails: "A fee is added to each record past its date, and the record's number names it."
+- Passes: "A late fee is added to each invoice past its due date, and the invoice number identifies it."
+- Fails: the spec coins "overdue charge" for what finance calls a "late fee".
+- Passes: the spec says "late fee", the term finance already uses.
+
 ### Give a word with two meanings its context in the glossary
 
 A word can mean one thing in the spec's format or the product's domain and another in the design, such as "rule", which is a requirement in the spec's Gherkin and something else in a domain model. Avoid the collision where another word will do. Where it cannot be avoided, give each meaning its own glossary entry, named with its context, and use the context wherever the meaning is not clear from the sentence.

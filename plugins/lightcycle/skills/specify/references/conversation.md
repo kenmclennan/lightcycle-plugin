@@ -33,7 +33,7 @@ In a spec the order is:
 3. **The functional requirements,** one at a time, each drawn from an in-scope bullet. Add a group heading when the first requirement in a new group of functionality is drafted, and move a requirement into the right group when it belongs elsewhere.
 4. **The quality requirements,** one characteristic at a time. Each is a second pass over the functional requirements as well as a source of new ones: what a question finds may belong in a functional group, reopen a settled requirement, or belong in the plan.
 
-Add a term to the Glossary when a requirement needs it or the person catches an ambiguous word, and a file to Resources when the spec first leans on it.
+Add a term to the Glossary when a requirement first uses a noun or verb of the domain, or the person catches an ambiguous word, and a file to Resources when the spec first leans on it.
 
 Once the person has settled the functional requirements, stop and reflect with them on how the spec reads as a whole: its grouping, its cross-references, and whether anything belongs in another part.
 
