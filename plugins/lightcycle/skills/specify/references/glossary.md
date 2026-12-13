@@ -19,6 +19,6 @@ The terms the method uses. Each keeps the meaning of the standard it comes from.
 | Feature | A group of related requirements, written as one Gherkin `Feature`. | Gherkin |
 | Rule | One requirement, written as a Gherkin `Rule` whose description holds the EARS sentence and the rationale, known by its heading, which is unique in the spec. | Gherkin; Example Mapping |
 | Background statement | The opening text of a spec, under its Background heading: what the system is, why the change exists and what it delivers. With the scope and the glossary, it is the spec's context. | This method |
-| Channel | One way a system is used, such as a CLI or a desktop app. Rules about the system hold through every channel; a channel's own requirements say how it carries them out. | This method |
+| Channel | One way a system is used, such as a web app or an API. Rules about the system hold through every channel; a channel's own requirements say how it carries them out. | This method |
 | Resources | The section of a spec listing, with links, every file it leans on. It is the spec's manifest. | This method |
 | Design rationale | Why a design decision was made: its assumptions, the alternatives considered, the trade-offs and the options rejected. | SWEBOK v4, section 3.4.6 |

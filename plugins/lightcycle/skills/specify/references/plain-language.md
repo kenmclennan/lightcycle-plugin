@@ -41,10 +41,10 @@ The rules are grouped by the four principles of the ISO 24495-1 plain language s
 
 ### Refer to a requirement by its heading
 
-A bare id such as "R15" makes the reader stop and look it up, so requirements have none. A plan, and the Resources section of a spec, name a requirement by its heading.
+A bare id such as "R4" makes the reader stop and look it up, so requirements have none. A plan, and the Resources section of a spec, name a requirement by its heading.
 
-- Fails: "markdownlint 0.42.2, the version R15 names."
-- Passes: "markdownlint 0.42.2, the version the spec requires (Lint the background statement)."
+- Fails: "the fee is capped as R4 says."
+- Passes: "the fee is capped as the spec requires (A late fee is capped at £50)."
 
 ### Use bold only for the labels the document's structure defines
 
@@ -81,10 +81,10 @@ Be pedantic about terminology: the product's domain terms and technical terms al
 
 ### Give a word with two meanings its context in the glossary
 
-A word can mean one thing in the spec's format or the product's domain and another in the design, such as "rule", which is a requirement in the spec's Gherkin and something else in a domain model. Avoid the collision where another word will do. Where it cannot be avoided, give each meaning its own glossary entry, named with its context, and use the context wherever the meaning is not clear from the sentence.
+A word can mean one thing in the spec's format or the product's domain and another in the design, such as "rule", which is a requirement in the spec's Gherkin and a pricing rule in the billing domain. Avoid the collision where another word will do. Where it cannot be avoided, give each meaning its own glossary entry, named with its context, and use the context wherever the meaning is not clear from the sentence.
 
-- Fails: the plan says "the rules for a spec are kept apart from the command line", where the spec's requirements are written as Gherkin rules.
-- Passes: the glossary has "Rule (spec format): a requirement, written as a Gherkin Rule" and "Validation rule (domain): a check the core library applies to a spec", and the plan says "validation rule".
+- Fails: the plan says "the rules are kept apart from the API", where the spec's requirements are written as Gherkin rules.
+- Passes: the glossary has "Rule (spec format): a requirement, written as a Gherkin Rule" and "Pricing rule (billing): how a fee is worked out from an invoice", and the plan says "pricing rule".
 
 ### Spell out an abbreviation the first time, unless every reader knows it
 
@@ -100,14 +100,14 @@ A word can mean one thing in the spec's format or the product's domain and anoth
 
 ### Use a verb that says what happens
 
-- Fails: "The CLI shows the spec", "the service handles the invoice".
-- Passes: "The CLI writes the spec as markdown to standard output", "the service adds a late fee to the invoice".
+- Fails: "the page shows the invoice", "the service handles the invoice".
+- Passes: "the page lists the invoice's lines and its total", "the service adds a late fee to the invoice".
 - Source: CAN-ASC-3.1, 13.2.1. Verbs such as show, handle, process and manage leave the outcome open.
 
 ### Name a part by what it is, not only by its heading
 
-- Fails: "Set the spec's background", which reads like changing a theme's image.
-- Passes: "Set the spec's background statement", with the term in the Glossary.
+- Fails: "Post the statement", which reads like sending a letter.
+- Passes: "Post the statement to the general ledger", with the term in the Glossary.
 - Source: digital.gov, "Avoid jargon".
 
 ### Leave out intensifiers and generic claims
