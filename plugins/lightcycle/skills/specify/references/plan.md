@@ -36,9 +36,9 @@ A plan has these sections, written in this order as the conversation reaches eac
    - **Qualities:** how the design handles each quality the change reaches: security, concurrency, fault handling, scalability and efficiency, and where relevant control and events, distribution, integration and variability. One line each; leave out the ones the change does not reach.
 4. **Guardrails:** the checks that hold the architecture in place, such as dependency rules, each with what it enforces and how it runs.
 5. **Testing:** how the acceptance tests reach the system, what is tested below them, and how CI runs. Edge cases outside the spec's examples are covered here by generated tests, never listed as cases in the design:
-   - **Properties:** the invariants the spec states, such as text round-tripping exactly, or a change that changes nothing leaving the file alone.
+   - **Properties:** the invariants the spec states, such as a late fee never exceeding its cap, or a payment that changes nothing leaving the invoice as it was.
    - **Fuzz targets:** each reader of stored or input data, which for any input gives a value or a refusal, never a crash.
-   - **Fault injection:** each adapter that does I/O, such as a read-only file or a failed write.
+   - **Fault injection:** each adapter that does I/O, such as a database that refuses a connection or a payment provider that times out.
 6. **Decisions:** only decisions that are hard to reverse and have significant implications, each with the alternatives considered. Smaller choices are stated in the section they belong to, or left to the build.
 7. **Steps:** the phases of development, in order.
 8. **Questions:** every question put off to be answered later, never seeded up front. The build cannot start until this is empty.
@@ -54,26 +54,26 @@ Before writing about the existing code, read it. Every claim about it carries it
 3. **Name, then intent.** Each entry is the name, then what is wanted from it, with the requirement that drives it where there is one.
 4. **A new codebase is the special case.** Everything is new and the structure itself is being set, so the section describes it in full, and every entry is new without saying so.
 
-A change that adds comments to a spec, in a codebase built by layer with domain-driven design:
+A change that lets a clerk waive a late fee, in a codebase built by layer with domain-driven design:
 
 ```markdown
 **Domain**
 
-- Aggregates: `Spec` (changed): holds its comments, and refuses a reply to a comment that does not exist (Reply to a comment).
-- Entities: `Comment` (new): its text, its author and its replies.
+- Aggregates: `Invoice` (changed): waives a late fee, keeping a record that it was charged, and refuses to waive a fee on a paid invoice (A late fee on a paid invoice cannot be waived).
+- Value objects: `Waiver` (new): the fee waived, who waived it and why.
 
 **Application**
 
-- `AddComment` (new), `ReplyToComment` (new).
+- `WaiveLateFee` (new).
 
 **Infrastructure**
 
-- `MspecFile` (changed): reads and writes comments, in schema version 2.
+- `PostgresInvoiceRepository` (changed): stores each waiver beside the fee it waives.
 ```
 
 ## Decisions
 
-A decision earns its place only when it is hard to reverse and has significant implications, such as the language of the core or the format of a stored file. For each one:
+A decision earns its place only when it is hard to reverse and has significant implications, such as the language a service is written in or the format of a stored record. For each one:
 
 ```markdown
 ### D1 Store the late fee as a separate invoice line
@@ -87,12 +87,12 @@ The rejected options are recorded so the decision can be reopened if what it ass
 
 ## Steps
 
-The steps are the phases of development, giving the build its direction, not lists of changes to make. Each step names the requirements it completes, meaning those whose last example passes in it, and what it proves when it is done. A requirement's examples often lean on other requirements, such as an example that reads a spec back through an export, so map each example to the step that can first pass it, and name the requirement in the step where its last one does. Where a step needs part of a later requirement to pass its own examples, its text names that part, such as the export of a new spec, so the build has it in scope:
+The steps are the phases of development, giving the build its direction, not lists of changes to make. Each step names the requirements it completes, meaning those whose last example passes in it, and what it proves when it is done. A requirement's examples often lean on other requirements, such as an example that reads an invoice back through a statement, so map each example to the step that can first pass it, and name the requirement in the step where its last one does. Where a step needs part of a later requirement to pass its own examples, its text names that part, such as the statement of a new invoice, so the build has it in scope:
 
 ```markdown
 ### S1 Walking skeleton
 
-Creating a spec and reading it back through its export, end to end through the CLI, with the guardrails and CI in place. Completes "Create a spec" and "Add the extension".
+Raising an invoice and reading it back through the API, end to end, with the guardrails and CI in place. Completes "An invoice is raised for each customer each month" and "An invoice's number is never reused".
 ```
 
 Within a step, the build takes one requirement's acceptance test at a time: it writes the test, adds the test operations it needs, makes it pass and commits, and each is reviewed. Order the steps so the first proves the whole path works, and the first test of the first step fails on the system as it is today.
@@ -125,7 +125,7 @@ Run these when the person has settled every section, before the plan review, and
 5. **Generated tests cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O. No edge case outside the examples is listed in the design instead.
 6. **Each recorded decision earns its place:** hard to reverse, with significant implications, and its alternatives given.
 7. **The qualities were asked.** Each one the change reaches is covered.
-8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two commands that refuse the same empty value, a check at entry and again at validation, or one rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
+8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two endpoints that refuse the same negative amount, a check at entry and again at validation, or one rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
 9. **The first step fails today.** Name the code that shows its first test would fail on the system as it is.
 10. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
 11. **It fits one pull request.** If the steps show the change is too big for one, tell the person: it should be split into a sequence of specs.

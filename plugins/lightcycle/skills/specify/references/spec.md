@@ -27,7 +27,7 @@ A spec can always say more: every input can fail in another way, and every misus
 2. **The build would otherwise decide it silently,** and two reasonable builds, or two channels, would decide it differently.
 3. **It would lose data the person did not ask to lose,** such as a half-written file or a change overwritten by another. A case about data an earlier version wrote passes this test only when that version is in use.
 
-A case that passes none is over-specifying, and is left out. So is a requirement no reasonable build would do anything differently for, such as a time limit every reasonable build meets with room to spare: it costs a review and a test and changes nothing. This applies most to quality requirements. Misuse the caller asked for, such as exporting over the spec's own file, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
+A case that passes none is over-specifying, and is left out. So is a requirement no reasonable build would do anything differently for, such as a time limit every reasonable build meets with room to spare: it costs a review and a test and changes nothing. This applies most to quality requirements. Misuse the caller asked for, such as raising an invoice for a customer who was deleted a moment before, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
 
 For each input the change takes, go through the cases below while drafting, and decide each one that passes a test. These are the cases a cold reviewer raises every time, so deciding them early saves a review round. They are prompts, not requirements: a case that passes no test is left out.
 
@@ -73,19 +73,19 @@ The first three sections are the spec's context: they summarise the spec and giv
 
 The functional requirements are written in Gherkin, so that the spec's examples are the acceptance tests with no translation, and each requirement's reason travels into the codebase with its feature file.
 
-- **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as creating a record, its content, its metadata, validation, export and help, never in the order they were discussed. Name the feature with a verb-led statement of what a person or the system does, such as "Apply late fees to unpaid invoices", never a noun such as "Late fees", which names a topic without saying what happens. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
+- **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as raising an invoice, adding late fees, taking payments and sending statements, never in the order they were discussed. Name the feature with a verb-led statement of what a person or the system does, such as "Apply late fees to unpaid invoices", never a noun such as "Late fees", which names a topic without saying what happens. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
 - **Order the features so a reader can follow the change:** in the order a user meets the behaviour, or by how central it is to the system, so raising an invoice comes before cancelling one.
 - **Each requirement is a `Rule`.** The rule's name is its one-line heading, which states the rule in short, such as "A late fee is capped at £50", never a topic, such as "The late fee cap". No two requirements in a spec share a heading: people, the plan and Resources refer to a requirement by its heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale. A rule has no tag and no number.
 - **Each example is an `Example`,** or a `Scenario Outline` with an `Examples:` table when the cases differ only in their values. Its name states the case and what happens in it, such as "A fee over the cap is held at £50" rather than "The fee on £1,500", so a failing test says which behaviour broke.
 
 ### Rules about the system, and rules about each channel
 
-A system may be used through more than one channel, such as a CLI and a desktop app. Separate what is true however the system is used from how one channel carries it out:
+A system may be used through more than one channel, such as a web app and an API. Separate what is true however the system is used from how one channel carries it out:
 
-- **Requirements about the system** name the system as their subject and state the rule, such as "**Morpheus** _shall_ refuse the change, saying the text cannot be empty, and leave the spec as it was." Their examples use steps any channel's driver can carry out, so the same acceptance tests run through each channel.
-- **A group for each channel** says how that channel carries the rules out: exit codes and error output, writing straight away or on save, standard output, input from a file or a pipe. A channel requirement may list the system requirements it applies to, such as every refusal.
+- **Requirements about the system** name the system as their subject and state the rule, such as "The invoice service SHALL refuse the payment, saying the amount cannot be negative, and leave the invoice as it was." Their examples use steps any channel's driver can carry out, so the same acceptance tests run through each channel.
+- **A group for each channel** says how that channel carries the rules out: status codes and error bodies, saving straight away or on submit, pages and forms, input from an upload. A channel requirement may list the system requirements it applies to, such as every refusal.
 
-A channel that holds state, such as an app with a document open in memory, behaves differently from one that holds none, such as a CLI that reads and writes the file on every command. Keep that difference in the channel's group, not in the rules about the system.
+A channel that holds state, such as a web form with unsaved changes, behaves differently from one that holds none, such as an API that reads and writes the invoice on every request. Keep that difference in the channel's group, not in the rules about the system.
 
 ### The EARS sentence
 
@@ -104,7 +104,7 @@ Rules for the sentence:
 - Use "shall" for the response, and nothing weaker. "Should", "could" and "may" leave it unclear whether the behaviour is required.
 - Write the pattern keywords in capitals inside Gherkin (WHEN, WHILE, IF, THEN, WHERE, SHALL), because a Gherkin description is plain text. A tool that renders the spec may show the system in bold and the keywords in italics instead.
 - Name a part of the system a user or caller can see as the subject, not an internal class.
-- Describe the trigger as what the person or caller does, such as "a person or an agent sets the title", not as a request to the system.
+- Describe the trigger as what the person or caller does, such as "a clerk raises an invoice", not as a request to the system.
 - Write a value a test can check: "30 days", "HTTP 401", "within 2 seconds". Never "soon", "large", "fast" or "as appropriate".
 - Say only what the system can observe. A system cannot tell who is calling it, so a requirement never depends on the kind of caller: it names what the caller asks for, such as an output format, or what the system records as given.
 - A requirement holds one decision: one EARS sentence, or two that cannot change apart, of about 40 words at most. A long requirement is hard to read and hard to check, so split it into requirements of their own. The exception is a list that is the public interface, such as a CLI's commands. When you split a settled requirement, compare the spec before and after: every SHALL, condition and qualifier must land in a rule, not only in a rationale or an example.
@@ -136,7 +136,7 @@ The source says whom to go back to about a requirement. A spec names its authors
 
 Every requirement has examples, and every example belongs to exactly one requirement. Examples sit inside their rule and are never moved elsewhere, because a requirement and its examples are checked together.
 
-- Each step names an operation the system actually offers through the channel's driver, and the step that checks the result reads the system back through one of them, such as "reading the spec from `late-fees.mspec` shows the title". Never use a word from a channel the requirement does not cover, such as "opening" a file in a CLI.
+- Each step names an operation the system actually offers through the channel's driver, and the step that checks the result reads the system back through one of them, such as "reading invoice INV-1042 shows a late fee of £5". Never use a word from a channel the requirement does not cover, such as "clicking" in an API.
 - An example that only restates the sentence adds nothing. Examples earn their place on the boundaries.
 - Each rule's examples show the case the rule exists for: the one a plausible wrong build gets wrong. A rule that an invoice number is never reused needs the case of a cancelled invoice's number, not only a clash with an invoice still open, which any uniqueness check catches.
 - Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
@@ -231,15 +231,15 @@ A quality requirement is prose, not Gherkin, because a measurement or an archite
 Before writing one, ask whether an example through the channel's driver could show it. If one could, it is a functional requirement.
 
 ```markdown
-### Every command finishes within 1 second
+### An invoice page loads within 1 second
 
 Characteristic: performance efficiency.
 
-WHEN a person or an agent runs any command on a spec whose background statement is 10,000 words long, Morpheus SHALL finish the command within 1 second in at least 95 of every 100 runs, on the reference machine: an Apple M3, with the spec on its local disk and no other heavy load.
+WHEN a clerk opens an invoice with 500 lines, the web app SHALL show it within 1 second in at least 95 of every 100 loads, on the reference setup: the production database size, one server and no other heavy load.
 
-Rationale: an agent runs many commands in a session, and a person waiting on one should not lose their flow. About 1 second is the published limit for keeping a person's flow unbroken (Miller, 1968).
+Rationale: a clerk works through many invoices in a session, and waiting on each breaks their flow. About 1 second is the published limit for keeping a person's flow unbroken (Miller, 1968).
 
-How it is checked: a benchmark that runs each command 100 times on a 10,000-word spec on the reference machine, and counts the runs that finish within 1 second.
+How it is checked: a load test that opens a 500-line invoice 100 times on the reference setup, and counts the loads that finish within 1 second.
 ```
 
 ## Template
