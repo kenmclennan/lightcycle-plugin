@@ -6,7 +6,7 @@ This file says what goes in a plan, how it is written, the template, and the che
 
 The spec says what the system must do, seen from outside, and many builds would pass its examples: some easy to change later, some tangled. An agent left to choose builds the simplest thing that passes its checks, making each design choice silently as it goes. The plan is where the person's engineering judgement enters before code is written. It:
 
-- settles the choices that are costly to reverse, or that a reasonable engineer could make differently;
+- confirms the choices that are costly to reverse, or that a reasonable engineer could make differently;
 - gives the build something to be reviewed against beyond the tests;
 - sets the order of the work.
 
@@ -26,16 +26,16 @@ The plan never changes the spec. If planning shows that an outcome in the spec i
 
 A plan has these sections, written in this order as the conversation reaches each, never as headings ahead of it.
 
-1. **Approach:** a lead-in for the reader. Its first sentence says what the plan is for and links the spec it builds, naming the change in a few words; then a few lines on the overall shape of what is built.
+1. **Approach:** a lead-in for the reader. Its first sentence says what the plan is for and links the spec of the change it builds, naming the change in a few words; then a few lines on the overall shape of what is built.
 2. **Technology:** the stack, and the libraries and packages the build pulls in, with versions where they matter. A first plan for a codebase sets it out; a later plan lists only what it adds or changes.
 3. **Architecture,** each part only where the change reaches it:
-   - **Domain model:** the central types, each named for what it is, what each owns, its rules and operations, and the repository interfaces it needs, the only ports the domain holds. Its types and operations are named with the spec's glossary terms, and any new term goes into the product's glossary.
+   - **Domain model:** the central types, each named for what it is, what each owns, its business rules and operations, and the interfaces it needs to store and load them, which in a hexagonal codebase are its repository ports, the only ports the domain holds. Its types and operations are named with the spec's glossary terms, and any new term goes into the product's glossary.
    - **Code structure:** the parts of the code, which may depend on which, and the one place each behaviour the spec reaches through several entry points is built.
    - **Data model:** what is stored, in what form, and how it is read and written.
-   - **Internal interfaces:** the ports other than repositories, which belong to the application layer, and the core's own API. The external interface is in the spec.
-   - **Qualities:** how the design handles each quality the change reaches: security, concurrency, fault handling, scalability and efficiency, and where relevant control and events, distribution, integration and variability. One line each; leave out the ones the change does not reach.
+   - **Internal interfaces:** the interfaces between the parts of the code, such as the application layer's ports in a hexagonal codebase, and any library API the change adds. The external interface is in the spec.
+   - **Design qualities:** how the design handles each design quality the change reaches (SWEBOK V4, Software Design, section 3): concurrency; control and event handling; data persistence; distribution of components; errors, exceptions and fault tolerance; integration and interoperability; assurance, security and safety; variability. One line each; leave out the ones the change does not reach.
 4. **Guardrails:** the checks that hold the architecture in place, such as dependency rules, each with what it enforces and how it runs.
-5. **Testing:** how the acceptance tests reach the system, what is tested below them, and how CI runs. Edge cases outside the spec's examples are covered here by generated tests, never listed as cases in the design:
+5. **Testing:** how the acceptance tests reach the system, what is tested below them, and how CI runs. Edge cases outside the spec's examples are covered here by property tests, fuzz targets and fault injection, never listed as cases in the design:
    - **Properties:** the invariants the spec states, such as a late fee never exceeding its cap, or a payment that changes nothing leaving the invoice as it was.
    - **Fuzz targets:** each reader of stored or input data, which for any input gives a value or a refusal, never a crash.
    - **Fault injection:** each adapter that does I/O, such as a database that refuses a connection or a payment provider that times out.
@@ -116,16 +116,16 @@ This plan says how the change in the [<ID> spec](spec.md) will be built: <the ch
 
 ## The planning checks
 
-Run these when the person has settled every section, before the plan review, and again after any change, before the next review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when the person has confirmed every section, before the plan review, and again after any change, before the next review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
 1. **Every requirement is completed.** Each requirement in the spec is named by exactly one step, the one where its last example passes, and each of its examples can pass by the end of that step.
 2. **Nothing restates the spec, and nothing is there the build would do anyway.** Apply the removal test to each line.
 3. **It follows the codebase.** Each departure from the codebase's conventions or design says so and why.
-4. **Every guardrail has a check** that runs in CI.
-5. **Generated tests cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O. No edge case outside the examples is listed in the design instead.
+4. **Every guardrail runs in CI.**
+5. **Property tests, fuzz targets and fault injection cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O. No edge case outside the examples is listed in the design instead.
 6. **Each recorded decision earns its place:** hard to reverse, with significant implications, and its alternatives given.
-7. **The qualities were asked.** Each one the change reaches is covered.
-8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two endpoints that refuse the same negative amount, a check at entry and again at validation, or one rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
+7. **The design qualities were asked.** Each one the change reaches is covered.
+8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two endpoints that refuse the same negative amount, a check at entry and again at validation, or one business rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
 9. **The first step fails today.** Name the code that shows its first test would fail on the system as it is.
 10. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
 11. **It fits one pull request.** If the steps show the change is too big for one, tell the person: it should be split into a sequence of specs.

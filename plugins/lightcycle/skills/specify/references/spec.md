@@ -21,19 +21,22 @@ A second test, from SWEBOK: a functional requirement would still be needed on a 
 
 ## Which cases to decide
 
-A spec can always say more: every input can fail in another way, and every misuse has a variant. Weigh each case by its risk and its value before drafting it. Specify the behaviour the change is for, and the critical and common paths through it, most of all where rules are complex or interact, and leave the rest. Decide a case in the spec only when it passes one of these tests:
+A spec can always say more: every input can fail in another way, and every misuse has a variant. Weigh each case by its risk and its value before drafting it. Specify the behaviour the change is for, and the critical and common paths through it, most of all where business rules are complex or interact, and leave the rest. Decide a case in the spec only when it passes one of these tests:
 
 1. **A caller relies on the result,** such as a field, an exit code or a message an agent or script reads.
 2. **The build would otherwise decide it silently,** and two reasonable builds, or two channels, would decide it differently.
-3. **It would lose data the person did not ask to lose,** such as a half-written file or a change overwritten by another. A case about data an earlier version wrote passes this test only when that version is in use.
+3. **It would lose data the person did not ask to lose,** such as a half-written file or a change overwritten by another. A case about data an earlier version wrote passes this test only when that version has been released, so such data can exist.
 
-A case that passes none is over-specifying, and is left out. So is a requirement no reasonable build would do anything differently for, such as a time limit every reasonable build meets with room to spare: it costs a review and a test and changes nothing. This applies most to quality requirements. Misuse the caller asked for, such as raising an invoice for a customer who was deleted a moment before, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
+A case that passes none is over-specifying, and is left out. So is a requirement no reasonable build would do anything differently for, such as a time limit every reasonable build meets with room to spare: it costs a review and a test and changes nothing. This applies most to quality requirements. Misuse the caller asked for, such as raising an invoice for a customer who was deleted a moment before, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general requirement, such as "say what was wrong and change nothing", not by one requirement for each cause.
 
 For each input the change takes, go through the cases below while drafting, and decide each one that passes a test. These are the cases a cold reviewer raises every time, so deciding them early saves a review round. They are prompts, not requirements: a case that passes no test is left out.
 
 - **Text:** empty; only whitespace; whitespace at either end; a line feed, a carriage return on its own, and a carriage return and line feed together; characters the output format treats as markup; text that a reader of the output would read back differently.
 - **Files and paths:** no file; a file in a folder that does not exist; a file that cannot be read or written; a file that is not the format; a file in the format with a part missing, of the wrong type or with an unknown value; parts the system does not know.
 - **Command lines:** `--help` and the tool run with nothing after it; options before and after positional arguments; an option given twice; an unknown option; a command refused for more than one reason at once.
+- **Numbers and amounts:** zero; negative; the largest and smallest allowed; one past each limit; fractions where only whole units make sense; rounding, and in which currency.
+- **Dates and times:** the same instant in two time zones; a change to or from daylight saving; the end of a month and 29 February; a date in the past or far in the future.
+- **More than one at once:** two callers changing the same thing together; a request repeated after a timeout; a change that fails halfway.
 
 ## Naming other tools and people
 
@@ -57,7 +60,7 @@ The spec states the change and nothing about how a spec is written. Do not expla
 The first three sections are the spec's context: they summarise the spec and give the reader an entry point, so that what follows is understandable. "Context" is only the name of that part of the document, not a heading.
 
 1. **Background:** the background statement. It sets the setting: what the system is, why the change exists and what it delivers, in a few paragraphs.
-2. **Scope:** what the change covers and what it leaves out, as bullet points under "In scope" and "Out of scope", and the specs it depends on or follows when it is part of a sequence. Each in-scope bullet becomes one or more requirements. The scope also names the use cases the change is built for, such as one clerk raising invoices through the web app. A case outside them, such as two clerks editing one invoice at once, gets no requirement, however easy it is to imagine.
+2. **Scope:** what the change covers and what it leaves out, as bullet points under "In scope" and "Out of scope", and the specs it builds on, when it is part of a sequence. Each in-scope bullet becomes one or more requirements. The scope also names the use cases the change is built for, such as one clerk raising invoices through the web app. A case outside them, such as two clerks editing one invoice at once, gets no requirement, however easy it is to imagine.
 3. **Glossary:** the domain's language: the nouns for the things people in the domain work with, and the verbs for what they do to them, each with the one meaning it has in this domain, as a table with a column for the term and one for its meaning. It serves two purposes. It names the domain's concepts, and it settles what a word means here when it means something else elsewhere: in the spec's own format, in software, or in everyday use. Its value outlives the spec: once the change is delivered, its terms are merged into the product's glossary, and the plan's types and operations and the tests' steps are named with them.
    - **Include** every noun and verb of the domain the spec uses, even one whose meaning is ordinary, and a word a reader could take another way, saying which meaning it has here, such as "Statement (billing): the monthly summary of a customer's invoices and payments", not a statement in code or in speech.
    - **Define** each term as the domain uses it, saying how it relates to the other terms, such as what holds what or what an action changes. A definition that only rewords a dictionary tells the reader nothing.
@@ -75,15 +78,15 @@ The functional requirements are written in Gherkin, so that the spec's examples 
 
 - **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as raising an invoice, adding late fees, taking payments and sending statements, never in the order they were discussed. Name the feature with a verb-led statement of what a person or the system does, such as "Apply late fees to unpaid invoices", never a noun such as "Late fees", which names a topic without saying what happens. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
 - **Order the features so a reader can follow the change:** in the order a user meets the behaviour, or by how central it is to the system, so raising an invoice comes before cancelling one.
-- **Each requirement is a `Rule`.** The rule's name is its one-line heading, which states the rule in short, such as "A late fee is capped at £50", never a topic, such as "The late fee cap". No two requirements in a spec share a heading: people, the plan and Resources refer to a requirement by its heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale. A rule has no tag and no number.
+- **Each requirement is a `Rule`.** The rule's name is its one-line heading, which states the rule in short, such as "A late fee is capped at £50", never a topic, such as "The late fee cap". No two requirements in a spec share a heading: people, the plan and Resources refer to a requirement by its heading. Its description holds the EARS sentence, any short statement of the business rules it rests on, and the rationale. A rule has no tag and no number.
 - **Each example is an `Example`,** or a `Scenario Outline` with an `Examples:` table when the cases differ only in their values. Its name states the case and what happens in it, such as "A fee over the cap is held at £50" rather than "The fee on £1,500", so a failing test says which behaviour broke.
 
 ### Rules about the system, and rules about each channel
 
 A system may be used through more than one channel, such as a web app and an API. Separate what is true however the system is used from how one channel carries it out:
 
-- **Requirements about the system** name the system as their subject and state the rule, such as "The invoice service SHALL refuse the payment, saying the amount cannot be negative, and leave the invoice as it was." Their examples use steps any channel's driver can carry out, so the same acceptance tests run through each channel.
-- **A group for each channel** says how that channel carries the rules out: status codes and error bodies, saving straight away or on submit, pages and forms, input from an upload. A channel requirement may list the system requirements it applies to, such as every refusal.
+- **Requirements about the system** name the system as their subject and state the rule, such as "The invoice service SHALL refuse the payment, saying the amount cannot be negative, and leave the invoice as it was." Their examples use steps any channel's protocol driver can carry out, so the same acceptance tests run through each channel.
+- **A group for each channel** says how that channel carries the system's requirements out: status codes and error bodies, saving straight away or on submit, pages and forms, input from an upload. A channel requirement may list the system requirements it applies to, such as every refusal.
 
 A channel that holds state, such as a web form with unsaved changes, behaves differently from one that holds none, such as an API that reads and writes the invoice on every request. Keep that difference in the channel's group, not in the rules about the system.
 
@@ -106,8 +109,8 @@ Rules for the sentence:
 - Name a part of the system a user or caller can see as the subject, not an internal class.
 - Describe the trigger as what the person or caller does, such as "a clerk raises an invoice", not as a request to the system.
 - Write a value a test can check: "30 days", "HTTP 401", "within 2 seconds". Never "soon", "large", "fast" or "as appropriate".
-- Say only what the system can observe. A system cannot tell who is calling it, so a requirement never depends on the kind of caller: it names what the caller asks for, such as an output format, or what the system records as given.
-- A requirement holds one decision: one EARS sentence, or two that cannot change apart, of about 40 words at most. A long requirement is hard to read and hard to check, so split it into requirements of their own. The exception is a list that is the public interface, such as a CLI's commands. When you split a settled requirement, compare the spec before and after: every SHALL, condition and qualifier must land in a rule, not only in a rationale or an example.
+- Say only what the system can observe. A requirement may depend on who is calling only where the system can tell, such as by a sign-in or a role; otherwise it names what the caller asks for, such as an output format, or what the system records as given.
+- A requirement holds one decision: one EARS sentence, or two that cannot change apart, of about 40 words at most. A long requirement is hard to read and hard to check, so split it into requirements of their own. The exception is a list that is the public interface, such as a CLI's commands. When you split a confirmed requirement, compare the spec before and after: every SHALL, condition and qualifier must land in a rule, not only in a rationale or an example.
 
 ### Rationale and source
 
@@ -136,13 +139,13 @@ The source says whom to go back to about a requirement. A spec names its authors
 
 Every requirement has examples, and every example belongs to exactly one requirement. Examples sit inside their rule and are never moved elsewhere, because a requirement and its examples are checked together.
 
-- Each step names an operation the system actually offers through the channel's driver, and the step that checks the result reads the system back through one of them, such as "reading invoice INV-1042 shows a late fee of £5". Never use a word from a channel the requirement does not cover, such as "clicking" in an API.
+- Each step names an operation the system actually offers through the channel's protocol driver, and the step that checks the result reads the system back through one of them, such as "reading invoice INV-1042 shows a late fee of £5". Never use a word from a channel the requirement does not cover, such as "clicking" in an API.
 - An example that only restates the sentence adds nothing. Examples earn their place on the boundaries.
 - Each rule's examples show the case the rule exists for: the one a plausible wrong build gets wrong. A rule that an invoice number is never reused needs the case of a cancelled invoice's number, not only a clash with an invoice still open, which any uniqueness check catches.
 - Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
-- When a third-party tool decides an example's outcome, such as a linter, a parser or a file format, run the example through that tool before the person settles it, and record the result. An outcome nobody ran is a guess.
+- When a third-party tool decides an example's outcome, such as a linter, a parser or a file format, run the example through that tool before the person confirms it, and record the result. An outcome nobody ran is a guess.
 - When a requirement checks one part of a larger output, such as one section of an export, an example shows only that part, and one example shows where the part sits. An example that shows the whole output grows with every later change.
-- Keep steps short. Gherkin keeps each step on one line, so put the setup every example shares in a `Background` and long values in an example table.
+- Keep steps short. Gherkin keeps each step on one line, so put the setup every example shares in a Gherkin `Background` block and long values in an example table.
 - A requirement nothing can observe, such as "timestamps cannot be set directly", may have no example. Say so in its rationale, and check it in the plan instead.
 
 ### The public interface
@@ -157,9 +160,9 @@ Do not write out help text or messages word for word: the requirements decide wh
 
 ### Requirements stand alone
 
-A requirement has no number. A heading says what the requirement is about, where a number makes the reader stop and look it up. A requirement never refers to another requirement, in its rule, its rationale or its examples. It becomes an acceptance test, which cannot follow a reference, and a reader would have to take in the other requirement before this one. State what the requirement needs itself. A term of the domain that several requirements use goes in the glossary; a rule that several requirements share, such as what counts as empty text, is stated in each, and each one's examples pin it, so the copies cannot drift apart unnoticed. Only Resources and the plan point at a requirement, by its heading, such as "(A late fee is capped at £50)".
+A requirement has no number. A heading says what the requirement is about, where a number makes the reader stop and look it up. A requirement never refers to another requirement, in its rule, its rationale or its examples. It becomes an acceptance test, which cannot follow a reference, and a reader would have to take in the other requirement before this one. State what the requirement needs itself. A term of the domain that several requirements use goes in the glossary; a business rule that several requirements share, such as what counts as empty text, is stated in each, and each one's examples pin it, so the copies cannot drift apart unnoticed. Only Resources and the plan point at a requirement, by its heading, such as "(A late fee is capped at £50)".
 
-A requirement or a glossary entry never names another spec or refers to another spec's requirements. Both outlive the spec, as acceptance tests and in the product's glossary, where such a reference is left dangling. State the rule itself, or rely on a rule already written for every case, such as one for every command. Only the Background and the Scope, which describe this one change, may name another spec.
+A requirement or a glossary entry never names another spec or refers to another spec's requirements. Both outlive the spec, as acceptance tests and in the product's glossary, where such a reference is left dangling. State the business rule itself, or rely on a requirement already written for every case, such as one for every request. Only the background statement and the scope, which describe this one change, may name another spec.
 
 ### A complete group
 
@@ -193,17 +196,17 @@ Feature: Apply late fees to unpaid invoices
 
 ## Quality requirements
 
-A quality requirement states how well the system must do something, with a measure, where no example through the system can show it: a response time, a ban on network connections, a level of availability. It is checked by a measurement or an architecture check, not an acceptance test.
+A quality requirement states how well the system must do something, with a measure, where no example through the system can show it: a response time, a recovery time after a failure, a level of availability. It is checked by a measurement or an architecture check, not an acceptance test.
 
 ### Asking the characteristics
 
-Once the person has settled the functional requirements, ask them about each of the nine ISO/IEC 25010:2023 characteristics in turn, one at a time. Each characteristic is a prompt to look at the change from a new side, not a slot to fill. A question may find:
+Once the person has confirmed the functional requirements, ask them about each of the nine ISO/IEC 25010:2023 characteristics in turn, one at a time. Each characteristic is a prompt to look at the change from a new side, not a slot to fill. A question may find:
 
 - **Nothing.** Move on, and write nothing: an absence is not a requirement to be met.
 - **Behaviour an example can show,** such as text kept exactly as given, an error that says what was wrong, or a file never left half written. Write it as a functional requirement in the group it belongs to, in Gherkin, even though a quality question found it.
-- **A defect in a settled functional requirement.** The characteristics are a second pass over the functional requirements as well as a source of new ones. Reopen the requirement and work it through again.
+- **A defect in a confirmed functional requirement.** The characteristics are a second pass over the functional requirements as well as a source of new ones. Reopen the requirement and work it through again.
 - **A measurable quality** no example can show. Write it as a quality requirement.
-- **Something about how the system is built, tested or delivered,** such as the test suite or the release process. It is not an outcome of this change: it belongs in the plan, or in its own item.
+- **Something about how the system is built, tested or delivered,** such as the test suite or the release process. It is not an outcome of this change: it belongs in the plan, or in its own work item.
 
 | Characteristic | Ask |
 | --- | --- |
@@ -228,7 +231,7 @@ A quality requirement is prose, not Gherkin, because a measurement or an archite
 - the rationale, beginning "Rationale:";
 - a line beginning "How it is checked:" naming the kind of check, such as a benchmark or an architecture check, and what it counts. Where and how often it runs belongs in the plan.
 
-Before writing one, ask whether an example through the channel's driver could show it. If one could, it is a functional requirement.
+Before writing one, ask whether an example through the channel's protocol driver could show it. If one could, it is a functional requirement.
 
 ```markdown
 ### An invoice page loads within 1 second
@@ -319,12 +322,12 @@ How it is checked: <the kind of check and what it counts>
 
 ## Questions
 
-- Q1 (<item>): <the question>
+- Q1 (<section or spec item>): <the question>
 ````
 
 ## The drafting checks
 
-Run these when the person has settled every requirement and every quality characteristic has been asked, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
+Run these when the person has confirmed every requirement and every quality characteristic has been asked, before the spec review. Write the results to `review.md` in the spec folder under a heading "Drafting checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
 1. **The Gherkin parses and is formatted.** Run `scripts/format-gherkin.py` on the spec, which aligns every example table and wraps the free text in each `gherkin` block at 80 characters; prettier does not touch fenced blocks. It also reports a table whose header has an empty cell, or whose rows differ in their number of cells, and leaves that file unchanged: a Gherkin parser accepts such a table, and an example row merged into the row above never runs. Fix each table it names. Then run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.

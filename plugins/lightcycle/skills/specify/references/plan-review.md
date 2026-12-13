@@ -16,9 +16,9 @@ A plan records only what the change alters in the system's design, and only what
 
 ## What counts as a finding
 
-A finding is something only the person can settle. Report only these kinds:
+A finding is something only the person can decide. Report only these kinds:
 
-1. **A design choice the tests cannot force:** one a build could make several ways that all pass the spec's examples, where the way chosen matters beyond the examples, such as the shape of a request between layers or where a rule is built. It is a finding when the plan leaves it unmade, or makes it two ways.
+1. **A design choice the tests cannot force:** one a build could make several ways that all pass the spec's examples, where the way chosen matters beyond the examples, such as the shape of a request between layers or where a business rule is built. It is a finding when the plan leaves it unmade, or makes it two ways.
 2. **An outcome the spec leaves open:** the plan needs a behaviour the spec does not decide.
 3. **A contradiction:** the plan contradicts the spec, the code's architecture rules, or itself.
 4. **Behaviour with no source:** the plan adds a behaviour, value or message that neither the spec nor the person gave.
@@ -42,7 +42,7 @@ Work through these in order. Report only what is one of the kinds above.
 2. **The plan's claims about the code and tools are true.** For every file, module, interface, schema, behaviour and tool the plan describes, find it in the code or the tool's documentation. Note any that are wrong, missing or different.
 3. **Nothing is missed.** Search the code for what the change affects that the plan does not mention: other callers of an API, function or table the change alters; tests that already pin the behaviour being changed; data the change depends on. Report one where it makes a claim in the plan untrue or leaves a design choice open.
 4. **It fits the codebase.** The plan follows the codebase's existing patterns and architecture rules, or says where and why it does not.
-5. **Generated tests cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O.
+5. **Property tests, fuzz targets and fault injection cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O.
 6. **Migrations work.** Any migration works against the current schema and the data it will meet.
 7. **The steps work in order.** The first step's first test fails on the system as it is today, and each step can be built and passed before the next.
 8. **Size.** The change fits in one pull request. If it does not, say so.
@@ -63,7 +63,7 @@ Use this format:
 
 ### Findings
 
-1. **<item, such as D2 or S3>: <the problem in one line>.** <What you found, with its evidence as a file and line in the code, or the text of the plan or spec.>
+1. **<plan item, such as D2 or S3>: <the problem in one line>.** <What you found, with its evidence as a file and line in the code, or the text of the plan or spec.>
 2. ...
 
 ### Plain language
