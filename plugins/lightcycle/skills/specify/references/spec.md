@@ -6,6 +6,8 @@ This file says what goes in a spec, how each part is written, the template, and 
 
 A spec describes one change to one codebase: what it adds to, changes in or removes from the system's behaviour. It states outcomes only, meaning behaviour and qualities that can be seen from outside the system. Once the change is built, its requirements live on as acceptance tests, which are the complete record of how the system behaves. The spec is the record of one change, not of the whole system.
 
+A spec does not have to be perfect before it is built. Get it into a good state, with no gap that would cause a defect or strange behaviour on a critical or common path, then plan and build it, and refine it by amendment as building teaches you more. That is not a licence for short cuts: weigh the time and effort a decision takes against what it returns.
+
 One spec is one change, released as one pull request. A change that cannot go out in one pull request, such as a migration that renames a table and needs backwards compatibility, is a sequence of specs, each naming the ones it follows in its Scope.
 
 ## What belongs in the spec and what belongs in the plan
@@ -19,13 +21,13 @@ A second test, from SWEBOK: a functional requirement would still be needed on a 
 
 ## Which cases to decide
 
-A spec can always say more: every input can fail in another way, and every misuse has a variant. Decide a case in the spec only when it passes one of these tests:
+A spec can always say more: every input can fail in another way, and every misuse has a variant. Weigh each case by its risk and its value before drafting it. Specify the behaviour the change is for, and the critical and common paths through it, most of all where rules are complex or interact, and leave the rest. Decide a case in the spec only when it passes one of these tests:
 
 1. **A caller relies on the result,** such as a field, an exit code or a message an agent or script reads.
 2. **The build would otherwise decide it silently,** and two reasonable builds, or two channels, would decide it differently.
 3. **It would lose data the person did not ask to lose,** such as a half-written file or a change overwritten by another. A case about data an earlier version wrote passes this test only when that version is in use.
 
-A case that passes none is over-specifying, and is left out. Misuse the caller asked for, such as exporting over the spec's own file, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
+A case that passes none is over-specifying, and is left out. So is a requirement no reasonable build would do anything differently for, such as a time limit every reasonable build meets with room to spare: it costs a review and a test and changes nothing. This applies most to quality requirements. Misuse the caller asked for, such as exporting over the spec's own file, cannot all be foreseen. Failures common to any system, such as a full disk or a denied permission, are covered by one general rule, such as "say what was wrong and change nothing", not by one requirement for each cause.
 
 For each input the change takes, go through the cases below while drafting, and decide each one that passes a test. These are the cases a cold reviewer raises every time, so deciding them early saves a review round. They are prompts, not requirements: a case that passes no test is left out.
 
@@ -55,7 +57,7 @@ The spec states the change and nothing about how a spec is written. Do not expla
 The first three sections are the spec's context: they summarise the spec and give the reader an entry point, so that what follows is understandable. "Context" is only the name of that part of the document, not a heading.
 
 1. **Background:** the background statement. It sets the setting: what the system is, why the change exists and what it delivers, in a few paragraphs.
-2. **Scope:** what the change covers and what it leaves out, as bullet points under "In scope" and "Out of scope", and the specs it depends on or follows when it is part of a sequence. Each in-scope bullet becomes one or more requirements.
+2. **Scope:** what the change covers and what it leaves out, as bullet points under "In scope" and "Out of scope", and the specs it depends on or follows when it is part of a sequence. Each in-scope bullet becomes one or more requirements. The scope also names the use cases the change is built for, such as one clerk raising invoices through the web app. A case outside them, such as two clerks editing one invoice at once, gets no requirement, however easy it is to imagine.
 3. **Glossary:** the domain's language: the nouns for the things people in the domain work with, and the verbs for what they do to them, each with the one meaning it has in this domain, as a table with a column for the term and one for its meaning. It serves two purposes. It names the domain's concepts, and it settles what a word means here when it means something else elsewhere: in the spec's own format, in software, or in everyday use. Its value outlives the spec: once the change is delivered, its terms are merged into the product's glossary, and the plan's types and operations and the tests' steps are named with them.
    - **Include** every noun and verb of the domain the spec uses, even one whose meaning is ordinary, and a word a reader could take another way, saying which meaning it has here, such as "Statement (billing): the monthly summary of a customer's invoices and payments", not a statement in code or in speech.
    - **Define** each term as the domain uses it, saying how it relates to the other terms, such as what holds what or what an action changes. A definition that only rewords a dictionary tells the reader nothing.
@@ -72,7 +74,8 @@ The first three sections are the spec's context: they summarise the spec and giv
 The functional requirements are written in Gherkin, so that the spec's examples are the acceptance tests with no translation, and each requirement's reason travels into the codebase with its feature file.
 
 - **Each group of related functionality is a `Feature`.** Group requirements by what they are about, such as creating a record, its content, its metadata, validation, export and help, never in the order they were discussed. Name the feature with a verb-led statement of what a person or the system does, such as "Apply late fees to unpaid invoices", never a noun such as "Late fees", which names a topic without saying what happens. The feature's description says in a line what the group covers. Each feature is its own `gherkin` block under a level 3 heading with the same name.
-- **Each requirement is a `Rule`.** The rule's name is its one-line heading, and no two requirements in a spec share one: people, the plan and Resources refer to a requirement by its heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale. A rule has no tag and no number.
+- **Order the features so a reader can follow the change:** in the order a user meets the behaviour, or by how central it is to the system, so raising an invoice comes before cancelling one.
+- **Each requirement is a `Rule`.** The rule's name is its one-line heading, which states the rule in short, such as "A late fee is capped at £50", never a topic, such as "The late fee cap". No two requirements in a spec share a heading: people, the plan and Resources refer to a requirement by its heading. Its description holds the EARS sentence, any short statement of rules that belongs with it, and the rationale. A rule has no tag and no number.
 - **Each example is an `Example`,** or a `Scenario Outline` with an `Examples:` table when the cases differ only in their values. Its name states the case and what happens in it, such as "A fee over the cap is held at £50" rather than "The fee on £1,500", so a failing test says which behaviour broke.
 
 ### Rules about the system, and rules about each channel
@@ -108,15 +111,22 @@ Rules for the sentence:
 
 ### Rationale and source
 
-The rationale is the why behind the requirement's what. It lets a later reader judge the requirement: whether it is still needed, and when to revisit it. It states:
+The rationale gives whoever maintains the software the reasons for a requirement. It matters most where the choice is not obvious from the requirement alone, because a constraint lay behind it, such as compatibility with an older system, a licence or a business compromise: without the reason, a maintainer may undo the choice and break what it protected.
 
-- **The need:** what goes wrong without the requirement, and for whom.
-- **The decision,** where a real choice was made: the alternative rejected and what decided it, so a reader can tell what change in conditions would overturn it.
+Frame it with the "why" questions behind each decision the requirement makes: why the system needs this at all, why this behaviour rather than another, why at this level of detail. Then answer them in one or two short paragraphs:
 
-Write it from the reasons the person actually gave, in their terms. A plausible benefit you supply yourself, such as that a design is easier for agents, is a guess however reasonable it sounds, and a reviewer is rightly not persuaded by it: ask the person why instead. Name a concrete consequence, never a bare virtue such as simpler, clearer or consistent. Leave out anything about how the spec itself is written, such as that a list of commands is a public contract. Keep only the reasons that justify the requirement; cut points about future options or other parts of the system.
+- **The need:** what goes wrong without the requirement, and for whom, as a consequence for a named party, such as a clerk, a customer or a reader of the export.
+- **The choice,** only where the person chose between behaviours: the one rejected and what decided it.
 
-- Fails: "Rationale: a feature is given whole because agents already write features that way."
-- Passes: "Rationale: holding the feature whole lets Gherkin's parser decide what is valid. Holding rules and examples as parts with ids of their own was rejected: their ids would have to be kept in step with text an agent rewrites freely."
+Every claim in it comes from one of three places: what the person said, a source a reader can check, or what follows from the spec itself. Anything else is a guess, however reasonable it sounds, such as that a design is easier for agents or that people usually work a certain way: ask the person why instead. Leave out:
+
+- a benefit to the implementation, such as that a design lets a library do the work: that is design, and belongs in the plan;
+- a bare virtue, such as simpler, clearer or consistent;
+- anything about how the spec itself is written, such as that a list of commands is a public contract;
+- speculation about future changes, such as "revisit if" lines: they invite the builder to design for a change nobody asked for.
+
+- Fails: "Rationale: the cap is consistent with how other fees work, and could be revisited if customers complain."
+- Passes: "Rationale: customers on large invoices saw an uncapped fee as punitive and left. A flat fee was rejected because it is out of proportion to small debts."
 
 Begin it with "Rationale:" on its own paragraph in the rule's description, so a tool can tell it from the EARS sentence.
 
@@ -128,6 +138,7 @@ Every requirement has examples, and every example belongs to exactly one require
 
 - Each step names an operation the system actually offers through the channel's driver, and the step that checks the result reads the system back through one of them, such as "reading the spec from `late-fees.mspec` shows the title". Never use a word from a channel the requirement does not cover, such as "opening" a file in a CLI.
 - An example that only restates the sentence adds nothing. Examples earn their place on the boundaries.
+- Each rule's examples show the case the rule exists for: the one a plausible wrong build gets wrong. A rule that an invoice number is never reused needs the case of a cancelled invoice's number, not only a clash with an invoice still open, which any uniqueness check catches.
 - Choose examples that would catch a wrong implementation. Include the boundaries (29 and 30 days, not 10 and 60), the cases where behaviour changes, and at least one case that fails on the system as it is today. For each requirement, think of the plausible wrong ways to build it, such as an off-by-one on the day count or a cap applied before the percentage, and make sure an example would fail each one.
 - When a third-party tool decides an example's outcome, such as a linter, a parser or a file format, run the example through that tool before the person settles it, and record the result. An outcome nobody ran is a guess.
 - When a requirement checks one part of a larger output, such as one section of an export, an example shows only that part, and one example shows where the part sits. An example that shows the whole output grows with every later change.
@@ -146,7 +157,7 @@ Do not write out help text or messages word for word: the requirements decide wh
 
 ### Requirements stand alone
 
-A requirement has no number. A heading says what the requirement is about, where a number makes the reader stop and look it up. A requirement never refers to another requirement, in its rule, its rationale or its examples. It becomes an acceptance test, which cannot follow a reference, and a reader would have to take in the other requirement before this one. State what the requirement needs itself. A term of the domain that several requirements use goes in the glossary; a rule that several requirements share, such as what counts as empty text, is stated in each, and each one's examples pin it, so the copies cannot drift apart unnoticed. Only Resources and the plan point at a requirement, by its heading, such as "(Validate a spec)".
+A requirement has no number. A heading says what the requirement is about, where a number makes the reader stop and look it up. A requirement never refers to another requirement, in its rule, its rationale or its examples. It becomes an acceptance test, which cannot follow a reference, and a reader would have to take in the other requirement before this one. State what the requirement needs itself. A term of the domain that several requirements use goes in the glossary; a rule that several requirements share, such as what counts as empty text, is stated in each, and each one's examples pin it, so the copies cannot drift apart unnoticed. Only Resources and the plan point at a requirement, by its heading, such as "(A late fee is capped at £50)".
 
 A requirement or a glossary entry never names another spec or refers to another spec's requirements. Both outlive the spec, as acceptance tests and in the product's glossary, where such a reference is left dangling. State the rule itself, or rely on a rule already written for every case, such as one for every command. Only the Background and the Scope, which describe this one change, may name another spec.
 
@@ -317,9 +328,9 @@ Run these when the person has settled every requirement and every quality charac
 
 1. **The Gherkin parses and is formatted.** Run `scripts/format-gherkin.py` on the spec, which aligns every example table and wraps the free text in each `gherkin` block at 80 characters; prettier does not touch fenced blocks. It also reports a table whose header has an empty cell, or whose rows differ in their number of cells, and leaves that file unchanged: a Gherkin parser accepts such a table, and an example row merged into the row above never runs. Fix each table it names. Then run every `gherkin` block through a Gherkin parser, such as `@cucumber/gherkin`, and record the result.
 2. **Each requirement is well formed.** It follows one EARS pattern, uses "shall", can be read only one way, can be tested, meets a need the person stated, uses the person's vocabulary, and depends only on what the system can observe.
-3. **Each requirement is complete.** It has a rationale and examples, or says in its rationale why it has none. Each rationale states the need, and the rejected alternative where a real choice was made, in reasons the person gave: none rests on a benefit you supplied or on a bare virtue.
-4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group. Each feature's name is a verb-led statement of what happens, each requirement's heading is unique in the spec, and each example's name states its case and what happens in it.
-5. **The examples catch wrong implementations.** For each requirement, list two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question. When a change removes or narrows something the system does today, one wrong implementation is always to add the new way and keep the old: the requirement names what is removed, and an example shows it refused.
+3. **Each requirement is complete and earns its place.** It has a rationale and examples, or says in its rationale why it has none. Each rationale states the need, and the rejected alternative where a real choice was made, and every claim in it comes from the person, a checkable source or the spec: none rests on a benefit you supplied, a benefit to the implementation, a bare virtue or speculation about future changes. Each requirement would change what a reasonable build does; one that would not is removed.
+4. **Requirements are grouped by functionality,** and rules about the system are separate from each channel's group. Each feature's name is a verb-led statement of what happens, the features are in an order a reader can follow, each requirement's heading states its rule and is unique in the spec, and each example's name states its case and what happens in it.
+5. **The examples catch wrong implementations.** For each requirement, name the case it exists for and the example that shows it. List two or three plausible wrong implementations and the example each one fails. If one fails no example, add an example or a question. When a change removes or narrows something the system does today, one wrong implementation is always to add the new way and keep the old: the requirement names what is removed, and an example shows it refused.
 6. **Each step is an operation the channel offers.** No step uses a word from another channel.
 7. **The change is visible today.** At least one example fails on the system as it is today. Name it, and the code that shows it would fail.
 8. **Claims and figures are true and sourced.** Every statement about how the system works today has evidence you have checked, as a file and line. Every figure has a source a reader can check, and is stated no more firmly than that source supports.

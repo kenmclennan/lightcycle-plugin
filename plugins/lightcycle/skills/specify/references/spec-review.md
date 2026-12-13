@@ -17,7 +17,7 @@ A spec states the outcomes of one change: behaviour and qualities that can be se
 
 Work through these in order. For each, note every problem you find.
 
-A finding is something only the person can settle. Leave out what a test or the build would catch: what one of the spec's examples already pins down, a choice the build can make without changing what a caller sees, and an edge case no caller relies on, which generated tests in the plan will find.
+A finding is something only the person can settle, and only one that would cause a defect or strange behaviour on a critical or common path within the use cases the scope names, or leave a complex rule open. List anything else under "Off the main paths", one line each. Leave out what a test or the build would catch: what one of the spec's examples already pins down, a choice the build can make without changing what a caller sees, and an edge case no caller relies on, which generated tests in the plan will find.
 
 1. **Could you build it without guessing?** Read the whole spec as if you had to build the change tomorrow. Wherever you would have to decide something the spec does not decide, such as a value, a boundary, an error case or what happens to existing data, that is a finding. Report a case only when a caller relies on its result, two reasonable builds would decide it differently, or it would lose data the person did not ask to lose. Do not report misuse the caller asks for, or one failure common to any system, such as a full disk, for each cause: a general rule covers those.
 2. **Explain each requirement back.** For each requirement, write in one or two sentences, in your own words, what it asks for. Do this before reading its examples, then check your explanation against the examples. Wherever they disagree, or you could explain it two ways, the requirement is unclear.
@@ -27,7 +27,7 @@ A finding is something only the person can settle. Leave out what a test or the 
 6. **Is each quality requirement really one?** A quality requirement an example through the system could show, or one about how the system is built, tested or delivered, is a finding.
 7. **Is every name needed?** A tool, product or system named as an example or an origin, rather than as something the system must work with, or a real person named other than as an author, a source or the subject of a requirement, is a finding.
 8. **Does each requirement depend only on what the system can observe?** A requirement that needs the system to know who is calling it, or an example step the channel's driver could not carry out, is a finding.
-9. **Would each rationale persuade you?** Read each rationale as a reviewer deciding whether to accept the requirement. One that states only a benefit or a virtue, such as that a design is easier or simpler, without saying what goes wrong without the requirement or which alternative it beat and why, is a finding.
+9. **Would each rationale tell a maintainer why?** Read each rationale as someone maintaining the software years later, deciding whether a requirement can change. One that states only a benefit or a virtue, such as that a design is easier or simpler, argues a benefit to the implementation, speculates about future changes, or makes a claim with no source in the spec or a reference, without saying what goes wrong without the requirement or which alternative it beat and why, is a finding. So is a requirement no reasonable build would do anything differently for.
 10. **Plain language.** Answer these questions:
     - What is the change, why is it being made, and what is the person asked to agree?
     - Which terms did you have to guess the meaning of?
@@ -57,6 +57,10 @@ Use this format:
 - The change, as I understand it: <one or two sentences>
 - Terms I had to guess: <list, or "none">
 - Sentences I read more than once: <list, or "none">
+
+### Off the main paths
+
+- <one line each, or "None">
 ```
 
 If you find nothing under a heading, say "None". Do not soften or pad findings, and do not report a finding you cannot support with evidence.
