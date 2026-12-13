@@ -2,7 +2,7 @@
 
 Every spec and plan is written for three readers: the person who agrees it, the agent that builds from it and the agent that reviews it. All three must understand it the same way on first reading. This checklist is how you write for them, and how you check what you wrote.
 
-Each rule is an instruction with an example that fails it and one that passes. Apply the rules with judgement while you draft, not only at the end. A figure such as a sentence length is a prompt to look again, not a limit: splitting a sentence well takes judgement, and a word count is blind to it. The examples share one change, a late fee on unpaid invoices.
+Each check is an instruction with an example that fails it and one that passes. Apply the checks with judgement while you draft, not only at the end. A figure such as a sentence length is a prompt to look again, not a limit: splitting a sentence well takes judgement, and a word count is blind to it. The examples share one change, a late fee on unpaid invoices.
 
 The rules are grouped by the four principles of the ISO 24495-1 plain language standard, and drawn from CAN-ASC-3.1:2025 and the US federal plain language guides, which are freely available.
 
@@ -36,7 +36,7 @@ The rules are grouped by the four principles of the ISO 24495-1 plain language s
 
 ### State each rule in one place only
 
-- Fails: the 30-day limit appears in the Background, in the late-fee requirement and in the Glossary.
+- Fails: the 30-day limit appears in the background statement, in the late-fee requirement and in the Glossary.
 - Passes: the late-fee requirement states the 30-day limit. No other part repeats it, and no other requirement refers to it.
 
 ### Refer to a requirement by its heading
@@ -179,7 +179,7 @@ A word can mean one thing in the spec's format or the product's domain and anoth
 **The cold reader,** the reviewer that did not take part in the conversation, answers these questions. Wherever an answer differs from what was meant, the document has a finding:
 
 1. What is the change, why is it being made, and what is the person asked to agree?
-2. In your own words, what does each requirement, or each design item in a plan, ask for?
+2. In your own words, what does each requirement, or each plan item, ask for?
 3. Which terms did you have to guess the meaning of?
 4. Which sentences did you have to read more than once?
 
