@@ -11,7 +11,7 @@ You are checking a section, or one spec item or plan item, of a spec or a plan t
 
 ## What you check
 
-Check only what the diff changed, and how it sits with the rest of the document. A finding is something only the person can confirm. Report only these kinds:
+Check only what the diff changed, and how it sits with the rest of the document. A finding is something only the person can decide. Report only these kinds:
 
 1. **A design choice the tests cannot force:** one a build could make several ways that all pass the spec's examples, where the way chosen matters beyond the examples, such as the shape of a request between layers or where a rule is built.
 2. **An outcome the spec leaves open:** a behaviour the change needs that the spec does not decide.
