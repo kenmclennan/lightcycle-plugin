@@ -29,7 +29,7 @@ Do not write an outline, an agenda or headings ahead of the conversation. A docu
 In a spec the order is:
 
 1. **The background statement.** Draft it from what the person has already said and the work item's description; ask for the intent only if you have nothing to draft from. Everything else flows from it.
-2. **The scope:** in-scope and out-of-scope bullets that set up the next level of detail without guessing at requirements.
+2. **The scope:** in-scope and out-of-scope bullets that set up the next level of detail without guessing at requirements, each naming in one line a capability the change covers, never the operations it offers, the parts or values the requirements decide, or what follows from another bullet.
 3. **The functional requirements,** one at a time, each drawn from an in-scope bullet. Add a group heading when the first requirement in a new group of functionality is drafted, and move a requirement into the right group when it belongs elsewhere.
 4. **The quality requirements,** one characteristic at a time. Each is a second pass over the functional requirements as well as a source of new ones: what a question finds may belong in a functional group, reopen a confirmed requirement, or belong in the plan.
 
