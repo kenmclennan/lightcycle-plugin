@@ -9,3 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash tests/bootstrap-worker-test.sh
+      - run: bash tests/zsh-colon-hook-test.sh
