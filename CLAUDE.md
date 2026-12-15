@@ -1,6 +1,6 @@
 # CLAUDE.md - lightcycle-plugin
 
-The Claude Code companion for lightcycle: a **plugin marketplace** repo. Its SessionStart hook bootstraps the `lc` engine (pipx install / `lc upgrade` / `lc init`), and its skills help you work with it. The engine stays a separate pipx program; this repo is the claude-side front door.
+The Claude Code companion for lightcycle: a **plugin marketplace** repo. Its SessionStart hook bootstraps the `lc` engine (pipx install / `lc upgrade` / `lc init`), and its skills help you work with it. A PreToolUse hook on Bash also braces a bare `$NAME:` before a colon so zsh never reads it as a modifier. The engine stays a separate pipx program; this repo is the claude-side front door.
 
 ## The lightcycle repos
 
