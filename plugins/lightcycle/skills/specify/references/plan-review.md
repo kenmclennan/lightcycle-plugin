@@ -44,7 +44,7 @@ Work through these in order. Report only what is one of the kinds above.
 4. **It fits the codebase.** The plan follows the codebase's existing patterns and architecture rules, or says where and why it does not.
 5. **Property tests, fuzz targets and fault injection cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O.
 6. **Migrations work.** Any migration works against the current schema and the data it will meet.
-7. **The steps work in order.** The first step's first test fails on the system as it is today, and each step can be built and passed before the next.
+7. **The steps work in order.** The first step's first test fails on the system as it is today, and each step can be built and passed before the next. There are as few as the plan's rules for steps allow: one, or two when the first holds structure the rest depends on, and any more cite a build that showed a step too big.
 8. **Size.** The change fits in one pull request. If it does not, say so.
 9. **Plain language.** Answer these questions:
    - What is the change, and how will it be built?
