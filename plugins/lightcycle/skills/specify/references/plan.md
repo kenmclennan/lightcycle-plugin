@@ -95,7 +95,13 @@ The steps are the phases of development, giving the build its direction, not lis
 Raising an invoice and reading it back through the API, end to end, with the guardrails and CI in place. Completes "An invoice is raised for each customer each month" and "An invoice's number is never reused".
 ```
 
-Within a step, the build takes one requirement's acceptance test at a time: it writes the test, adds the test operations it needs, makes it pass and commits, and each is reviewed. Order the steps so the first proves the whole path works, and the first test of the first step fails on the system as it is today.
+The build takes each step as one pass: an agent builds every requirement the step names, committing as each one's tests pass, and a fresh reviewer then reads the whole step. Every pass costs an agent that starts cold and reads the spec and plan again, so a plan uses as few steps as it can. Decide them with these questions, in order, so that anyone planning the same change reaches the same steps:
+
+1. **Start from one step.**
+2. **Does the change build structure the rest will depend on,** such as a new repository or package, a new boundary between parts, or new test drivers or guardrails? Then a first step holds that structure and the thinnest slice of requirements that proves it end to end, so a review catches a mistake in it before anything is built on it.
+3. **Has a build shown a step to be too big,** with a pass that ran out of context or was rejected again and again for its size? Only then split it further, where the evidence shows.
+
+Never split by requirement, feature group, layer or plan section for its own sake. So a change has one step or two, and a third needs evidence. Order the steps so the first proves the whole path works, and the first test of the first step fails on the system as it is today.
 
 ## Template
 
@@ -126,8 +132,9 @@ Run these when the person has confirmed every section, before the plan review, a
 6. **Each recorded decision earns its place:** hard to reverse, with significant implications, and its alternatives given.
 7. **The design qualities were asked.** Each one the change reaches is covered.
 8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two endpoints that refuse the same negative amount, a check at entry and again at validation, or one business rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
-9. **The first step fails today.** Name the code that shows its first test would fail on the system as it is.
-10. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
-11. **It fits one pull request.** If the steps show the change is too big for one, tell the person: it should be split into a sequence of specs.
-12. **Plain language.** The plan passes the checklist in `plain-language.md`.
-13. **No open questions.** The Questions section is empty.
+9. **As few steps as the questions in Steps allow.** One step, or two when the first holds structure the rest depends on; any more cite a build that showed a step too big.
+10. **The first step fails today.** Name the code that shows its first test would fail on the system as it is.
+11. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
+12. **It fits one pull request.** If the steps show the change is too big for one, tell the person: it should be split into a sequence of specs.
+13. **Plain language.** The plan passes the checklist in `plain-language.md`.
+14. **No open questions.** The Questions section is empty.
