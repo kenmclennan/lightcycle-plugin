@@ -40,8 +40,7 @@ A plan has these sections, written in this order as the conversation reaches eac
    - **Fuzz targets:** each reader of stored or input data, which for any input gives a value or a refusal, never a crash.
    - **Fault injection:** each adapter that does I/O, such as a database that refuses a connection or a payment provider that times out.
 6. **Decisions:** only decisions that are hard to reverse and have significant implications, each with the alternatives considered. Smaller choices are stated in the section they belong to, or left to the build.
-7. **Steps:** the phases of development, in order.
-8. **Questions:** every question put off to be answered later, never seeded up front. The build cannot start until this is empty.
+7. **Questions:** every question put off to be answered later, never seeded up front. The build cannot start until this is empty.
 
 Write a diagram only where a picture says something a list cannot, in Mermaid inside the markdown so a diff shows what changed.
 
@@ -85,24 +84,6 @@ A decision earns its place only when it is hard to reverse and has significant i
 
 The rejected options are recorded so the decision can be reopened if what it assumes changes.
 
-## Steps
-
-The steps are the phases of development, giving the build its direction, not lists of changes to make. Each step names the requirements it completes, meaning those whose last example passes in it, and what it proves when it is done. A requirement's examples often lean on other requirements, such as an example that reads an invoice back through a statement, so map each example to the step that can first pass it, and name the requirement in the step where its last one does. Where a step needs part of a later requirement to pass its own examples, its text names that part, such as the statement of a new invoice, so the build has it in scope:
-
-```markdown
-### S1 Walking skeleton
-
-Raising an invoice and reading it back through the API, end to end, with the guardrails and CI in place. Completes "An invoice is raised for each customer each month" and "An invoice's number is never reused".
-```
-
-The build takes each step as one pass: an agent builds every requirement the step names, committing as each one's tests pass, and a fresh reviewer then reads the whole step. Every pass costs an agent that starts cold and reads the spec and plan again, so a plan uses as few steps as it can. Decide them with these questions, in order, so that anyone planning the same change reaches the same steps:
-
-1. **Start from one step.**
-2. **Does the change build structure the rest will depend on,** such as a new repository or package, a new boundary between parts, or new test drivers or guardrails? Then a first step holds that structure and the thinnest slice of requirements that proves it end to end, so a review catches a mistake in it before anything is built on it.
-3. **Has a build shown a step to be too big,** with a pass that ran out of context or was rejected again and again for its size? Only then split it further, where the evidence shows.
-
-Never split by requirement, feature group, layer or plan section for its own sake. So a change has one step or two, and a third needs evidence. Order the steps so the first proves the whole path works, and the first test of the first step fails on the system as it is today.
-
 ## Template
 
 Create `plan.md` from this template, adding each section's heading when the conversation reaches it:
@@ -124,17 +105,14 @@ This plan says how the change in the [<ID> spec](spec.md) will be built: <the ch
 
 Run these when the person has confirmed every section, before the plan review, and again after any change, before the next review. Write the results to `review.md` under a heading "Planning checks", one line per check with its result and evidence. Where a check fails, fix it if the fix needs no decision; otherwise add a question for the person.
 
-1. **Every requirement is completed.** Each requirement in the spec is named by exactly one step, the one where its last example passes, and each of its examples can pass by the end of that step.
-2. **Nothing restates the spec, and nothing is there the build would do anyway.** Apply the removal test to each line.
-3. **It follows the codebase.** Each departure from the codebase's conventions or design says so and why.
-4. **Every guardrail runs in CI.**
-5. **Property tests, fuzz targets and fault injection cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O. No edge case outside the examples is listed in the design instead.
-6. **Each recorded decision earns its place:** hard to reverse, with significant implications, and its alternatives given.
-7. **The design qualities were asked.** Each one the change reaches is covered.
-8. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two endpoints that refuse the same negative amount, a check at entry and again at validation, or one business rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
-9. **As few steps as the questions in Steps allow.** One step, or two when the first holds structure the rest depends on; any more cite a build that showed a step too big.
-10. **The first step fails today.** Name the code that shows its first test would fail on the system as it is.
-11. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
-12. **It fits one pull request.** If the steps show the change is too big for one, tell the person: it should be split into a sequence of specs.
-13. **Plain language.** The plan passes the checklist in `plain-language.md`.
-14. **No open questions.** The Questions section is empty.
+1. **Nothing restates the spec, and nothing is there the build would do anyway.** Apply the removal test to each line.
+2. **It follows the codebase.** Each departure from the codebase's conventions or design says so and why.
+3. **Every guardrail runs in CI.**
+4. **Property tests, fuzz targets and fault injection cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O. No edge case outside the examples is listed in the design instead.
+5. **Each recorded decision earns its place:** hard to reverse, with significant implications, and its alternatives given.
+6. **The design qualities were asked.** Each one the change reaches is covered.
+7. **Each behaviour is built once.** Where the spec reaches one behaviour through several entry points, such as two endpoints that refuse the same negative amount, a check at entry and again at validation, or one business rule carried out by several channels, the code structure names the one place it is built, and a guardrail keeps it that way. Two implementations of one rule drift apart.
+8. **Claims about the code are true.** Every file, interface and behaviour the plan describes exists as described, checked by you.
+9. **It fits one pull request.** If the plan shows the change is too big for one, tell the person: it should be split into a sequence of specs.
+10. **Plain language.** The plan passes the checklist in `plain-language.md`.
+11. **No open questions.** The Questions section is empty.

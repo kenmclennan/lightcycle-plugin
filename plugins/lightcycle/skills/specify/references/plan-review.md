@@ -12,7 +12,7 @@ You do not receive the conversation in which they were written. If the plan seem
 
 ## What a plan should be
 
-A plan records only what the change alters in the system's design, and only what needs the person's judgement: an approach, the technology, the architecture, the guardrails, testing, decisions (D) that are hard to reverse with their alternatives, and steps (S) that are phases of development, each naming the requirements it completes, those whose last example passes in it. It does not restate the spec, and must not change its outcomes.
+A plan records only what the change alters in the system's design, and only what needs the person's judgement: an approach, the technology, the architecture, the guardrails, testing and decisions (D) that are hard to reverse, with their alternatives. It does not restate the spec, and must not change its outcomes.
 
 ## What counts as a finding
 
@@ -36,7 +36,6 @@ Never report:
 Work through these in order. Report only what is one of the kinds above.
 
 1. **Against the spec.**
-   - Every requirement is completed by exactly one step, and every example of it can pass by the end of that step, given what earlier steps build: an example that relies on a later step is a finding.
    - The plan assumes nothing the spec does not say.
    - The plan does not change, add or drop an outcome.
 2. **The plan's claims about the code and tools are true.** For every file, module, interface, schema, behaviour and tool the plan describes, find it in the code or the tool's documentation. Note any that are wrong, missing or different.
@@ -44,11 +43,10 @@ Work through these in order. Report only what is one of the kinds above.
 4. **It fits the codebase.** The plan follows the codebase's existing patterns and architecture rules, or says where and why it does not.
 5. **Property tests, fuzz targets and fault injection cover the edges.** The Testing section names a property for each invariant the spec states, a fuzz target for each reader of stored or input data, and fault injection for each adapter that does I/O.
 6. **Migrations work.** Any migration works against the current schema and the data it will meet.
-7. **The steps work in order.** The first step's first test fails on the system as it is today, and each step can be built and passed before the next. There are as few as the plan's rules for steps allow: one, or two when the first holds structure the rest depends on, and any more cite a build that showed a step too big.
-8. **Size.** The change fits in one pull request. If it does not, say so.
-9. **Plain language.** Answer these questions:
+7. **Size.** The change fits in one pull request. If it does not, say so.
+8. **Plain language.** Answer these questions:
    - What is the change, and how will it be built?
-   - In your own words, what does each part of the design and each step ask for?
+   - In your own words, what does each part of the design ask for?
    - Which terms did you have to guess the meaning of?
    - Which sentences did you have to read more than once?
 
