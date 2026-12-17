@@ -7,8 +7,9 @@ This file says what goes in a plan, how it is written, the template, and the che
 The spec says what the system must do, seen from outside, and many builds would pass its examples: some easy to change later, some tangled. An agent left to choose builds the simplest thing that passes its checks, making each design choice silently as it goes. The plan is where the person's engineering judgement enters before code is written. It:
 
 - confirms the choices that are costly to reverse, or that a reasonable engineer could make differently;
-- gives the build something to be reviewed against beyond the tests;
-- sets the order of the work.
+- gives the build something to be reviewed against beyond the tests.
+
+It does not order the work: the build decides its own passes.
 
 It is written for the agent that will build the change and for the person, who checks that this is the right design and that it leaves the system easy to change. A small change may need no plan at all.
 
@@ -35,7 +36,7 @@ A plan has these sections, written in this order as the conversation reaches eac
    - **Internal interfaces:** the interfaces between the parts of the code, such as the application layer's ports in a hexagonal codebase, and any library API the change adds. The external interface is in the spec.
    - **Design qualities:** how the design handles each design quality the change reaches (SWEBOK V4, Software Design, section 3): concurrency; control and event handling; data persistence; distribution of components; errors, exceptions and fault tolerance; integration and interoperability; assurance, security and safety; variability. One line each; leave out the ones the change does not reach.
 4. **Guardrails:** the checks that hold the architecture in place, such as dependency rules, each with what it enforces and how it runs.
-5. **Testing:** how the acceptance tests reach the system, what is tested below them, and how CI runs. Edge cases outside the spec's examples are covered here by property tests, fuzz targets and fault injection, never listed as cases in the design:
+5. **Testing:** where the spec's examples live as acceptance tests (the feature files' path, which the build creates from the spec and edits there), how those tests reach the system, what is tested below them, and how CI runs. Edge cases outside the spec's examples are covered here by property tests, fuzz targets and fault injection, never listed as cases in the design:
    - **Properties:** the invariants the spec states, such as a late fee never exceeding its cap, or a payment that changes nothing leaving the invoice as it was.
    - **Fuzz targets:** each reader of stored or input data, which for any input gives a value or a refusal, never a crash.
    - **Fault injection:** each adapter that does I/O, such as a database that refuses a connection or a payment provider that times out.
